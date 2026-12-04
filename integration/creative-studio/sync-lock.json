@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "repo": "AI-Film-Studio",
+      "commit": "1ca9fa17e6d595631b62738af17338fb75d487c0",
+      "path": "SKILL.md",
+      "blob": "807398c2bb61f35a2ad728a52b11268478b433a1",
+      "stage": "authoritative-at-scan"
+    },
+    {
+      "repo": "AI-Film-Studio",
+      "commit": "ea8dc878ec6c433424411388a9ce6718481dc2ba",
+      "path": "integration/creative-studio/SKILL.md",
+      "blob": "836aaff8e6f101f9adf40c4eee005ae15ef29468",
+      "stage": "draft"
+    },
+    {
+      "repo": "patrol-flight-sim",
+      "commit": "21c071aa0b016f6e958778d8e2ea4a3c860f84af",
+      "path": ".agents/skills/patrol-render-studio/SKILL.md",
+      "blob": "f90ada8be23665d0e9b7139fef8f0fad9dd02f57",
+      "stage": "draft"
+    },
+    {
+      "repo": "pixel-shader-switches",
+      "commit": "90a78e57ab62c245321720fac8511a9c05861dac",
+      "path": ".agents/skills/pixel-studio/SKILL.md",
+      "blob": "aa526ecac72686a74ca245161b6fc4c3c84a972a",
+      "stage": "draft"
+    }
+  ],
+  "pending": [
+    "Private AI-Creative-Studio repository creation and complete package migration",
+    "Private AI-Web-Studio repository creation and V3 migration",
+    "Reviewed CI integration and free quota verification"
+  ],
+  "note": "Draft entries are candidate versions, not active main revisions. Verify locally with python verify-lock.py sync-lock.json --repos PATH. This checks pinned blobs, not freshness or runtime QA."
+}
