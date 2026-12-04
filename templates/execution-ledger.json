@@ -11,5 +11,18 @@
   "allow_paid_fallback": false,
   "allow_free_gens_counters": false,
   "entitlement_recheck_required": true,
-  "entitlement_snapshot": null
+  "entitlement_snapshot": null,
+  "schema_version": "9.2",
+  "required_entitlement": "higgsfield_3day_unlimited_trial",
+  "generation_use_unlim": true,
+  "allow_other_generation_engines": false,
+  "exception_authorization": null,
+  "on_unlimited_unavailable": "block_generation_preserve_assets",
+  "queue_policy": "fill_verified_available_free_slots",
+  "batch_item_limit": 6,
+  "poll_group_limit": 8,
+  "account_queue_limit": null,
+  "active_jobs": [],
+  "unknown_submission_jobs": [],
+  "allow_dependency_bypass": false
 }

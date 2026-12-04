@@ -59,7 +59,7 @@
     "award_review": null
   },
   "pending": [],
-  "schema_version": "9.0",
+  "schema_version": "9.2",
   "mode": "quality",
   "execution": "plan_only",
   "concept_candidates": [],
@@ -74,5 +74,23 @@
   "auto_cast_approved": false,
   "stage": "ANIMATIC",
   "source_records": [],
-  "state_history": []
+  "state_history": [],
+  "engine_preference": "higgsfield",
+  "funding_policy": "verified_unlimited_only",
+  "required_entitlement": "higgsfield_3day_unlimited_trial",
+  "generation_use_unlim": true,
+  "allow_paid_fallback": false,
+  "allow_free_gens_counters": false,
+  "allow_other_generation_engines": false,
+  "entitlement_recheck_required": true,
+  "entitlement_snapshot": null,
+  "exception_authorization": null,
+  "on_unlimited_unavailable": "block_generation_preserve_assets",
+  "queue_policy": "fill_verified_available_free_slots",
+  "batch_item_limit": 6,
+  "poll_group_limit": 8,
+  "account_queue_limit": null,
+  "active_jobs": [],
+  "unknown_submission_jobs": [],
+  "allow_dependency_bypass": false
 }

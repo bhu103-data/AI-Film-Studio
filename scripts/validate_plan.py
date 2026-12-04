@@ -18,6 +18,22 @@ def validate(p,shots):
         check(p.get('allow_paid_fallback') is False,'paid fallback must be disabled')
         check(p.get('allow_free_gens_counters') is False,'separate free counters must not be used automatically')
         check(not p.get('permissions',{}).get('paid_generation'),'paid generation permission conflicts with free-only mode')
+    if p.get('schema_version')=='9.2':
+        check(p.get('funding_policy')=='verified_unlimited_only','V9.2 default funding must remain unlimited only')
+        check(p.get('engine_preference')=='higgsfield','default engine must be Higgsfield')
+        check(p.get('required_entitlement')=='higgsfield_3day_unlimited_trial','incorrect entitlement')
+        check(p.get('generation_use_unlim') is True,'unlimited flag must be true')
+        check(p.get('allow_other_generation_engines') is False,'other engines disabled by default')
+        check(p.get('entitlement_recheck_required') is True,'live entitlement check required')
+        check(p.get('on_unlimited_unavailable')=='block_generation_preserve_assets','must stop on unavailable unlimited')
+        check(p.get('exception_authorization') is None,'record bounded one-off exceptions separately; no standing exception')
+        check(p.get('queue_policy')=='fill_verified_available_free_slots','queue must use verified free slots')
+        check(p.get('batch_item_limit')==6 and p.get('poll_group_limit')==8,'incorrect current tool limits')
+        check(p.get('allow_dependency_bypass') is False,'dependency bypass forbidden')
+        q=p.get('account_queue_limit')
+        check(q is None or (isinstance(q,int) and q>0),'invalid account queue limit')
+        if isinstance(q,int) and q>0:
+            check(len(p.get('active_jobs',[]))+len(p.get('unknown_submission_jobs',[]))<=q,'queue capacity exceeded')
     end=0
     assets={a.get('id') for a in p.get('assets',[]) if isinstance(a,dict) and a.get('id')}
     for s in shots:
