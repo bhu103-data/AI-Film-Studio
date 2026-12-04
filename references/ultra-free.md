@@ -1,13 +1,15 @@
-# V9.1 Higgsfield Ultra Free — current preferred execution adapter
-用户明确选择当前已连接的 Higgsfield 免费无限试用作为优先执行引擎。此选择不授权消费普通积分、开通试用/续费/充值、发布或参赛；也不代表用户已请求制作特定电影。
+# V9.2 Higgsfield Ultra — unlimited trial only
+## V9.2 强制三天无限免费专用模式（最高优先级费用规则）
+默认所有图片、角色定妆、关键帧、视频、对白、音频、重试、补镜、扩展及编辑等生成请求，只走当前 Higgsfield 三天试用的无限免费权益。不是优先免费，而是仅允许该额度。每次实际请求必须核实实时 balance.free_trial.unlim_available=true、未到期、模型 supports_unlim=true 以及确切配置的免费适用性；必须明确传 use_unlim=true、单次一结果（工具支持时）。不得混用 use_free_gens，不消耗普通积分、有限赠送次数、其他试用积分或其他生成引擎；禁止自动付费、充值、续费、启动试用及回退。无法验证免费、权益失效、请求被拒或余额异常时停止该生成，只能改用同一无限权益下已确认免费的配置；保留已生成素材，可继续无扣费文字规划和免费本地非生成后期。
+唯一例外：用户对当前请求明确指定其他额度或明确授权使用该额度，并明确操作范围与次数/积分上限；普通积分先核实报价及授权上限，信息不足先询问。特殊模型、画质、时长或速度本身不等于授权其他额度。例外仅限指定请求，不修改全局默认或自动延续至其他镜头；完成即恢复无限免费专用模式。不推导充值、订阅、续费、发布或参赛权限。此规则覆盖旧文档中一切“免费优先”或其他宽松额度表述，原有创作、质量和权限规范全部保留。
 
 ## Live entitlement snapshot (2026-12-04; must refresh)
 通过账户 balance 实际查询：subscription_plan_type=ultra; free_trial.kind=mcp_ultra_unlim; status=cancelled_by_user; unlim_available=true; unlim_remaining=null; ends_at=unlim_expires_at=2026-12-07T18:06:01Z (美东 12/7 13:06:01 EST); 普通积分10。额外独立 free_gens: motion/replace 共享1次（480p/720p，最长30s），cameo 3次（最长30s）。这些计数不是无限模式，不自动使用。取消状态不等于权益立即终止；不对账单结果作保证。
 
 ## Mandatory zero-credit preflight
 1. 在实际生成请求到达后，读取实时 balance 及 models_list(type,unlim=true)，再用 models_get 核实候选模型能力。不要依赖历史快照。若接近到期，优先完成已开始的必要镜头；不得承诺跨到期处理。
-2. 只有实时 unlim_available=true 且具体模型 supports_unlim=true 时，尝试该工具明确支持的免费模式；所有实际生成明确传 use_unlim=true，count=1（无限模式单次一结果）。若有预检/报价接口，验证免费模式及准确参数，不能仅凭标称支持认定每个配置免费。遵守其上传权限要求。禁止 use_unlim=false、自动付费回退、混合 use_free_gens、消耗普通积分或启动试用。若工具返回需要选择付费、免费模式拒绝、权益失效或参数被调整，停止该请求；只允许改为另一已核实免费配置，或返回阻塞。绝不为免费限制拆账号或绕过平台规则。
-3. 不使用需付费的逐镜视频分析、HDR转换、编辑、升级/延长或其他功能，除非已证实该确切操作免费或用户另授权。模型免费不等于所有模式免费。保持普通积分预算 cap=0、spent=0、reserved=0；每组提交前重新检查权益，完成后核对余额/回执并记录。若发现意外扣费，立刻停止并报告，不自动补偿或重试。
+2. 只有实时 unlim_available=true 且具体模型 supports_unlim=true 时，尝试该工具明确支持的免费模式；所有实际生成明确传 use_unlim=true，count=1（无限模式单次一结果）。若有预检/报价接口，验证免费模式及准确参数，不能仅凭标称支持认定每个配置免费。遵守其上传权限要求。默认禁止 use_unlim=false、自动付费回退、混合 use_free_gens、消耗普通积分或启动试用。仅按顶部明确的单次例外规则使用指定额度，不改变默认。若工具返回需要选择付费、免费模式拒绝、权益失效或参数被调整，停止该请求；只允许改为另一已核实免费配置，或返回阻塞。绝不为免费限制拆账号或绕过平台规则。
+3. 不使用需付费的逐镜视频分析、HDR转换、编辑、升级/延长或其他功能，除非已证实该确切操作由当前无限权益覆盖、确实不扣费的本地处理，或符合顶部单次明确例外规则。模型免费不等于所有模式免费。保持普通积分预算 cap=0、spent=0、reserved=0；每组提交前重新检查权益，完成后核对余额/回执并记录。若发现意外扣费，立刻停止并报告，不自动补偿或重试。
 4. 不调用任何订阅、购买、充值、发布或参赛工具。实际项目创建遵守 get_preferences 和用户明确授权；不为此次适配创建项目。只引用确实上传或返回的资产ID，不造ID。
 
 ## Observed model catalog (read-only discovery; refresh each session)

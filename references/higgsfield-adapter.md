@@ -1,4 +1,6 @@
 # Higgsfield engine adapter
+
+> V9.2 funding gate: `references/ultra-free.md` is mandatory. All default generation must use only the current Higgsfield 3-day unlimited trial (`use_unlim=true`); no limited free counters, ordinary credits, alternative engines or paid fallback. Any other funding source requires explicit bounded authorization for the current request only. If unavailable or uncertain, block generation and preserve assets. Quality requirements do not imply spending consent. Free local non-generation postproduction and planning may continue.
 官方文档：https://higgsfield.ai/blog/cinema-studio-4-0-complete-guide (2026-10-27)；https://higgsfield.ai/creator-hub/help-center/tools/how-do-i-use-cinema-studio；https://higgsfield.ai/creator-hub/help-center/tools/which-higgsfield-tool-should-i-use
 官方说明：Cinema Studio 4.0 提供题材、年代、节奏、摄影机/镜头风格、光圈、运镜、灯光、色板、表演和参考资产控制，以及原生声音；网页指南称单次最长30秒、最高1080p，API能力可能不同。参数随模型、版本和渠道变化，不硬编码接口名、价格或分辨率。Supercomputer 可用时可协调计划；Canvas 可用时串联工作流，不能假设当前连接器支持所有网页功能。
 
