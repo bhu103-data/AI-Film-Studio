@@ -1,0 +1,492 @@
+[
+  {
+    "shot_id": "SC01-SH001",
+    "status": "planned",
+    "version": 1,
+    "story_purpose": "Anomaly",
+    "character_asset_ids": [],
+    "wardrobe_ids": [],
+    "location_asset_id": "CAFE",
+    "look_id": null,
+    "time_weather": "",
+    "screen_direction": "",
+    "camera": {
+      "framing": "",
+      "equivalent_lens_mm": null,
+      "position": "",
+      "movement": "",
+      "lighting": ""
+    },
+    "core_action": "A droplet rises from a cup, then falls back.",
+    "start_state": "",
+    "end_state": "",
+    "eyeline": "",
+    "previous_shot": null,
+    "next_shot": "SC01-SH002",
+    "continuity_notes": [],
+    "dialogue": {
+      "speaker": null,
+      "line_en": "",
+      "actual_recording_verified": false
+    },
+    "audio_cues": [
+      "coffee stir then stop, room tone"
+    ],
+    "subtitle": {
+      "candidate_text": "",
+      "in_ms": null,
+      "out_ms": null,
+      "verified_against_audio": false
+    },
+    "generation_duration_s": null,
+    "edit_duration_s": 4,
+    "prompt_en": "Extreme close-up, static. Morning cafe, a coffee droplet rises briefly then drops. Natural daylight, realistic surface tension. No music, narration, overlay text or watermarks. Preserve approved references. No dialogue.",
+    "negative_constraints": [],
+    "model": null,
+    "actual_media_path": null,
+    "qc": {
+      "status": "pending",
+      "evidence": [],
+      "hard_failures": [],
+      "repair_attempts": 0
+    },
+    "start_ms": 0,
+    "end_ms": 4000,
+    "reference_bindings": [
+      {
+        "asset_id": "CAFE",
+        "scope": "location"
+      }
+    ],
+    "dependencies": [],
+    "risk_tags": [
+      "physics"
+    ],
+    "quote_credits": null,
+    "job_id": null,
+    "request_fingerprint": null,
+    "actual_native_format": null,
+    "transition_overlap_ms": 0,
+    "audio_policy": {
+      "music": false,
+      "narration": false
+    }
+  },
+  {
+    "shot_id": "SC01-SH002",
+    "status": "planned",
+    "version": 1,
+    "story_purpose": "Emotional anchor",
+    "character_asset_ids": [],
+    "wardrobe_ids": [],
+    "location_asset_id": "STREET",
+    "look_id": null,
+    "time_weather": "",
+    "screen_direction": "",
+    "camera": {
+      "framing": "",
+      "equivalent_lens_mm": null,
+      "position": "",
+      "movement": "",
+      "lighting": ""
+    },
+    "core_action": "Mother takes her daughter’s hand.",
+    "start_state": "",
+    "end_state": "",
+    "eyeline": "",
+    "previous_shot": "SC01-SH001",
+    "next_shot": "SC01-SH003",
+    "continuity_notes": [],
+    "dialogue": {
+      "speaker": null,
+      "line_en": "",
+      "actual_recording_verified": false
+    },
+    "audio_cues": [
+      "traffic, footsteps, balloon string"
+    ],
+    "subtitle": {
+      "candidate_text": "",
+      "in_ms": null,
+      "out_ms": null,
+      "verified_against_audio": false
+    },
+    "generation_duration_s": null,
+    "edit_duration_s": 4,
+    "prompt_en": "Medium two shot, NYC sidewalk, mother takes daughter’s hand, the red balloon stays tethered. Natural morning light. No music, narration, overlay text or watermarks. Preserve approved references. No dialogue.",
+    "negative_constraints": [],
+    "model": null,
+    "actual_media_path": null,
+    "qc": {
+      "status": "pending",
+      "evidence": [],
+      "hard_failures": [],
+      "repair_attempts": 0
+    },
+    "start_ms": 4000,
+    "end_ms": 8000,
+    "reference_bindings": [
+      {
+        "asset_id": "STREET",
+        "scope": "location"
+      },
+      {
+        "asset_id": "MOTHER",
+        "scope": "identity or prop"
+      },
+      {
+        "asset_id": "DAUGHTER",
+        "scope": "identity or prop"
+      },
+      {
+        "asset_id": "RED_BALLOON",
+        "scope": "identity or prop"
+      }
+    ],
+    "dependencies": [],
+    "risk_tags": [
+      "identity",
+      "contact"
+    ],
+    "quote_credits": null,
+    "job_id": null,
+    "request_fingerprint": null,
+    "actual_native_format": null,
+    "transition_overlap_ms": 0,
+    "audio_policy": {
+      "music": false,
+      "narration": false
+    }
+  },
+  {
+    "shot_id": "SC01-SH003",
+    "status": "planned",
+    "version": 1,
+    "story_purpose": "Escalation",
+    "character_asset_ids": [],
+    "wardrobe_ids": [],
+    "location_asset_id": "STREET",
+    "look_id": null,
+    "time_weather": "",
+    "screen_direction": "",
+    "camera": {
+      "framing": "",
+      "equivalent_lens_mm": null,
+      "position": "",
+      "movement": "",
+      "lighting": ""
+    },
+    "core_action": "The girl watches her balloon tug sideways.",
+    "start_state": "",
+    "end_state": "",
+    "eyeline": "",
+    "previous_shot": "SC01-SH002",
+    "next_shot": "SC01-SH004",
+    "continuity_notes": [],
+    "dialogue": {
+      "speaker": "DAUGHTER",
+      "line_en": "Mom?",
+      "actual_recording_verified": false
+    },
+    "audio_cues": [
+      "wind, string rub"
+    ],
+    "subtitle": {
+      "candidate_text": "Mom?",
+      "in_ms": null,
+      "out_ms": null,
+      "verified_against_audio": false
+    },
+    "generation_duration_s": null,
+    "edit_duration_s": 5,
+    "prompt_en": "Child eye-level close-up, red balloon line pulls gently sideways. The girl looks up. Grounded physics apart from gravity. No music, narration, overlay text or watermarks. Preserve approved references. Spoken line: Mom?",
+    "negative_constraints": [],
+    "model": null,
+    "actual_media_path": null,
+    "qc": {
+      "status": "pending",
+      "evidence": [],
+      "hard_failures": [],
+      "repair_attempts": 0
+    },
+    "start_ms": 8000,
+    "end_ms": 13000,
+    "reference_bindings": [
+      {
+        "asset_id": "STREET",
+        "scope": "location"
+      },
+      {
+        "asset_id": "MOTHER",
+        "scope": "identity or prop"
+      },
+      {
+        "asset_id": "DAUGHTER",
+        "scope": "identity or prop"
+      },
+      {
+        "asset_id": "RED_BALLOON",
+        "scope": "identity or prop"
+      }
+    ],
+    "dependencies": [],
+    "risk_tags": [
+      "identity",
+      "speech"
+    ],
+    "quote_credits": null,
+    "job_id": null,
+    "request_fingerprint": null,
+    "actual_native_format": null,
+    "transition_overlap_ms": 0,
+    "audio_policy": {
+      "music": false,
+      "narration": false
+    }
+  },
+  {
+    "shot_id": "SC01-SH004",
+    "status": "planned",
+    "version": 1,
+    "story_purpose": "World breaks",
+    "character_asset_ids": [],
+    "wardrobe_ids": [],
+    "location_asset_id": "STREET",
+    "look_id": null,
+    "time_weather": "",
+    "screen_direction": "",
+    "camera": {
+      "framing": "",
+      "equivalent_lens_mm": null,
+      "position": "",
+      "movement": "",
+      "lighting": ""
+    },
+    "core_action": "A parked vehicle begins to rise.",
+    "start_state": "",
+    "end_state": "",
+    "eyeline": "",
+    "previous_shot": "SC01-SH003",
+    "next_shot": "SC01-SH005",
+    "continuity_notes": [],
+    "dialogue": {
+      "speaker": null,
+      "line_en": "",
+      "actual_recording_verified": false
+    },
+    "audio_cues": [
+      "suspension creak, distant traffic"
+    ],
+    "subtitle": {
+      "candidate_text": "",
+      "in_ms": null,
+      "out_ms": null,
+      "verified_against_audio": false
+    },
+    "generation_duration_s": null,
+    "edit_duration_s": 5,
+    "prompt_en": "Wide locked-off street shot, one parked car lifts slowly, suspension extends and shadow separates. Bystanders react subtly. No music, narration, overlay text or watermarks. Preserve approved references. No dialogue.",
+    "negative_constraints": [],
+    "model": null,
+    "actual_media_path": null,
+    "qc": {
+      "status": "pending",
+      "evidence": [],
+      "hard_failures": [],
+      "repair_attempts": 0
+    },
+    "start_ms": 13000,
+    "end_ms": 18000,
+    "reference_bindings": [
+      {
+        "asset_id": "STREET",
+        "scope": "location"
+      }
+    ],
+    "dependencies": [],
+    "risk_tags": [
+      "physics"
+    ],
+    "quote_credits": null,
+    "job_id": null,
+    "request_fingerprint": null,
+    "actual_native_format": null,
+    "transition_overlap_ms": 0,
+    "audio_policy": {
+      "music": false,
+      "narration": false
+    }
+  },
+  {
+    "shot_id": "SC01-SH005",
+    "status": "planned",
+    "version": 1,
+    "story_purpose": "Choice",
+    "character_asset_ids": [],
+    "wardrobe_ids": [],
+    "location_asset_id": "STREET",
+    "look_id": null,
+    "time_weather": "",
+    "screen_direction": "",
+    "camera": {
+      "framing": "",
+      "equivalent_lens_mm": null,
+      "position": "",
+      "movement": "",
+      "lighting": ""
+    },
+    "core_action": "Mother pulls the girl toward a fixed railing.",
+    "start_state": "",
+    "end_state": "",
+    "eyeline": "",
+    "previous_shot": "SC01-SH004",
+    "next_shot": "SC01-SH006",
+    "continuity_notes": [],
+    "dialogue": {
+      "speaker": "MOTHER",
+      "line_en": "Hold on to me.",
+      "actual_recording_verified": false
+    },
+    "audio_cues": [
+      "steps, breathing"
+    ],
+    "subtitle": {
+      "candidate_text": "Hold on to me.",
+      "in_ms": null,
+      "out_ms": null,
+      "verified_against_audio": false
+    },
+    "generation_duration_s": null,
+    "edit_duration_s": 6,
+    "prompt_en": "Medium side view, mother guides daughter toward a fixed steel railing, one continuous deliberate movement. Preserve direction and wardrobe. No music, narration, overlay text or watermarks. Preserve approved references. Spoken line: Hold on to me.",
+    "negative_constraints": [],
+    "model": null,
+    "actual_media_path": null,
+    "qc": {
+      "status": "pending",
+      "evidence": [],
+      "hard_failures": [],
+      "repair_attempts": 0
+    },
+    "start_ms": 18000,
+    "end_ms": 24000,
+    "reference_bindings": [
+      {
+        "asset_id": "STREET",
+        "scope": "location"
+      },
+      {
+        "asset_id": "MOTHER",
+        "scope": "identity or prop"
+      },
+      {
+        "asset_id": "DAUGHTER",
+        "scope": "identity or prop"
+      },
+      {
+        "asset_id": "RED_BALLOON",
+        "scope": "identity or prop"
+      }
+    ],
+    "dependencies": [],
+    "risk_tags": [
+      "identity",
+      "contact"
+    ],
+    "quote_credits": null,
+    "job_id": null,
+    "request_fingerprint": null,
+    "actual_native_format": null,
+    "transition_overlap_ms": 0,
+    "audio_policy": {
+      "music": false,
+      "narration": false
+    }
+  },
+  {
+    "shot_id": "SC01-SH006",
+    "status": "planned",
+    "version": 1,
+    "story_purpose": "Payoff",
+    "character_asset_ids": [],
+    "wardrobe_ids": [],
+    "location_asset_id": "STREET",
+    "look_id": null,
+    "time_weather": "",
+    "screen_direction": "",
+    "camera": {
+      "framing": "",
+      "equivalent_lens_mm": null,
+      "position": "",
+      "movement": "",
+      "lighting": ""
+    },
+    "core_action": "Mother grips the railing as the red balloon strains upward.",
+    "start_state": "",
+    "end_state": "",
+    "eyeline": "",
+    "previous_shot": "SC01-SH005",
+    "next_shot": null,
+    "continuity_notes": [],
+    "dialogue": {
+      "speaker": null,
+      "line_en": "",
+      "actual_recording_verified": false
+    },
+    "audio_cues": [
+      "metal touch, distant ambience recedes"
+    ],
+    "subtitle": {
+      "candidate_text": "",
+      "in_ms": null,
+      "out_ms": null,
+      "verified_against_audio": false
+    },
+    "generation_duration_s": null,
+    "edit_duration_s": 6,
+    "prompt_en": "Close-up of hand gripping fixed rail, red balloon string in foreground, city defocused. Hold still on the choice to stay together. No music, narration, overlay text or watermarks. Preserve approved references. No dialogue.",
+    "negative_constraints": [],
+    "model": null,
+    "actual_media_path": null,
+    "qc": {
+      "status": "pending",
+      "evidence": [],
+      "hard_failures": [],
+      "repair_attempts": 0
+    },
+    "start_ms": 24000,
+    "end_ms": 30000,
+    "reference_bindings": [
+      {
+        "asset_id": "STREET",
+        "scope": "location"
+      },
+      {
+        "asset_id": "MOTHER",
+        "scope": "identity or prop"
+      },
+      {
+        "asset_id": "DAUGHTER",
+        "scope": "identity or prop"
+      },
+      {
+        "asset_id": "RED_BALLOON",
+        "scope": "identity or prop"
+      }
+    ],
+    "dependencies": [],
+    "risk_tags": [
+      "identity",
+      "contact"
+    ],
+    "quote_credits": null,
+    "job_id": null,
+    "request_fingerprint": null,
+    "actual_native_format": null,
+    "transition_overlap_ms": 0,
+    "audio_policy": {
+      "music": false,
+      "narration": false
+    }
+  }
+]

@@ -1,0 +1,78 @@
+{
+  "project_id": "DEMO-GRAVITY",
+  "version": 1,
+  "status": "planning",
+  "user_request": "纽约反重力科幻，30秒，母亲与女儿和红气球",
+  "genre": "grounded science fiction",
+  "target_audience": "US English-speaking viewers",
+  "duration_seconds": 30,
+  "distribution": "web candidate",
+  "format": {
+    "aspect_ratio": "16:9",
+    "target_fps": 24,
+    "target_resolution": "1920x1080 or better if source supports",
+    "language": "en-US"
+  },
+  "permissions": {
+    "dialogue": true,
+    "ambience": true,
+    "foley": true,
+    "plot_sfx": true,
+    "english_subtitles": true,
+    "music": false,
+    "narration": false,
+    "paid_generation": false,
+    "publish": false
+  },
+  "locked_plot": [],
+  "assumptions": [],
+  "look_bible": {},
+  "characters": [],
+  "world_bible": {},
+  "assets": [
+    {
+      "id": "MOTHER",
+      "status": "proposed_not_generated"
+    },
+    {
+      "id": "DAUGHTER",
+      "status": "proposed_not_generated"
+    },
+    {
+      "id": "RED_BALLOON",
+      "status": "proposed_not_generated"
+    },
+    {
+      "id": "CAFE",
+      "status": "proposed_not_generated"
+    },
+    {
+      "id": "STREET",
+      "status": "proposed_not_generated"
+    }
+  ],
+  "shots": [],
+  "qc": {
+    "hard_failures": [],
+    "score": null,
+    "actual_review": false,
+    "award_review": null
+  },
+  "pending": [],
+  "schema_version": "9.0",
+  "mode": "quality",
+  "execution": "plan_only",
+  "concept_candidates": [],
+  "selected_concept": "The Tether",
+  "theme_question": "What can you hold onto when the world loses its rules?",
+  "visual_motif": "red balloon tether",
+  "sound_motif": "ordinary sounds dropping away",
+  "approved_credit_cap": 0,
+  "spent_credits": 0,
+  "reserved_credits": 0,
+  "repair_reserve_fraction": 0.2,
+  "auto_cast_approved": false,
+  "stage": "ANIMATIC",
+  "source_records": [],
+  "state_history": []
+}

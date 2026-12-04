@@ -1,0 +1,15 @@
+{
+  "approved_credit_cap": 0,
+  "spent_credits": 0,
+  "reserved_credits": 0,
+  "repair_reserve_fraction": 0.2,
+  "entries": [],
+  "approved_scope": null,
+  "stage": "BRIEF",
+  "engine_preference": "higgsfield",
+  "funding_policy": "verified_unlimited_only",
+  "allow_paid_fallback": false,
+  "allow_free_gens_counters": false,
+  "entitlement_recheck_required": true,
+  "entitlement_snapshot": null
+}

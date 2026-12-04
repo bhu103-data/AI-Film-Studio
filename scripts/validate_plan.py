@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Validate planning invariants; not a media quality or payment verifier."""
+import json,sys
+from pathlib import Path
+
+def validate(p,shots):
+    errors=[]
+    def check(ok,msg):
+        if not ok: errors.append(msg)
+    ids=[s.get('shot_id') for s in shots]
+    check(len(set(ids))==len(ids) and all(ids),'unique shot IDs required')
+    check(isinstance(p.get('approved_credit_cap'),(int,float)) and p['approved_credit_cap']>=0,'nonnegative credit cap required')
+    if all(isinstance(p.get(k),(int,float)) for k in ('spent_credits','reserved_credits','approved_credit_cap')):
+        check(p['spent_credits']>=0 and p['reserved_credits']>=0 and p['spent_credits']+p['reserved_credits']<=p['approved_credit_cap'],'credit cap exceeded')
+    else: errors.append('missing budget fields')
+    if p.get('funding_policy')=='verified_unlimited_only':
+        check(p.get('approved_credit_cap')==0 and p.get('spent_credits')==0 and p.get('reserved_credits')==0,'free-only project cannot authorize/spend/reserve credits')
+        check(p.get('allow_paid_fallback') is False,'paid fallback must be disabled')
+        check(p.get('allow_free_gens_counters') is False,'separate free counters must not be used automatically')
+        check(not p.get('permissions',{}).get('paid_generation'),'paid generation permission conflicts with free-only mode')
+    end=0
+    assets={a.get('id') for a in p.get('assets',[]) if isinstance(a,dict) and a.get('id')}
+    for s in shots:
+        sid=s.get('shot_id'); a=s.get('start_ms');b=s.get('end_ms')
+        check(bool(s.get('core_action')),f'{sid}: missing core action')
+        check(bool(s.get('prompt_en')),f'{sid}: missing prompt')
+        if isinstance(a,int) and isinstance(b,int):
+            check(a==end-s.get('transition_overlap_ms',0) and b>a,f'{sid}: timeline gap/overlap')
+            check(abs((b-a)/1000-(s.get('edit_duration_s') or 0))<.002,f'{sid}: duration mismatch');end=b
+        else: errors.append(f'{sid}: missing timecodes')
+        for d in s.get('dependencies',[]): check(d in ids[:ids.index(sid)],f'{sid}: missing or forward dependency {d}')
+        for ref in s.get('reference_bindings',[]): check(ref.get('asset_id') in assets,f'{sid}: unknown asset {ref.get("asset_id")}')
+        if not p.get('permissions',{}).get('music'): check(not s.get('audio_policy',{}).get('music'),f'{sid}: unauthorized music')
+        if not p.get('permissions',{}).get('narration'): check(not s.get('audio_policy',{}).get('narration'),f'{sid}: unauthorized narration')
+        if s.get('qc',{}).get('status')=='passed': check(bool(s.get('actual_media_path')) and bool(s['qc'].get('evidence')) and not s['qc'].get('hard_failures'),f'{sid}: unsubstantiated pass')
+        if s.get('subtitle',{}).get('verified_against_audio'): check(s.get('dialogue',{}).get('actual_recording_verified') and s.get('actual_media_path') and isinstance(s['subtitle'].get('in_ms'),int) and isinstance(s['subtitle'].get('out_ms'),int) and s['subtitle']['out_ms']>s['subtitle']['in_ms'],f'{sid}: unverified subtitle')
+    if p.get('duration_seconds') is not None: check(abs(end/1000-p['duration_seconds'])<.002,'total runtime mismatch')
+    if p.get('status')=='ready':
+        r=p.get('qc',{}).get('award_review') or {}; c=r.get('criteria',{}); scores=[v.get('score') for v in c.values()]
+        check(bool(shots) and all(s.get('qc',{}).get('status')=='passed' for s in shots) and r.get('actual_media_reviewed') and not r.get('hard_failures') and len(scores)==6 and all(isinstance(x,(int,float)) and 8<=x<=10 for x in scores) and sum(x for x in scores if isinstance(x,(int,float)))>=54,'ready status without qualifying actual review')
+    return errors
+if __name__=='__main__':
+    p=json.loads(Path(sys.argv[1]).read_text());shots=json.loads(Path(sys.argv[2]).read_text());e=validate(p,shots)
+    print('PASS: plan structure only' if not e else '\n'.join(e));sys.exit(bool(e))

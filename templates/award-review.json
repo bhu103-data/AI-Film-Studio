@@ -1,0 +1,40 @@
+{
+  "review_scope": "unreviewed",
+  "actual_media_reviewed": false,
+  "hard_failures": [],
+  "criteria": {
+    "directing_storytelling": {
+      "score": null,
+      "evidence": [],
+      "fix": null
+    },
+    "visual_quality": {
+      "score": null,
+      "evidence": [],
+      "fix": null
+    },
+    "art_direction": {
+      "score": null,
+      "evidence": [],
+      "fix": null
+    },
+    "sound": {
+      "score": null,
+      "evidence": [],
+      "fix": null
+    },
+    "editing": {
+      "score": null,
+      "evidence": [],
+      "fix": null
+    },
+    "originality_concept": {
+      "score": null,
+      "evidence": [],
+      "fix": null
+    }
+  },
+  "total": null,
+  "status": "pending",
+  "native_audience_feedback": null
+}

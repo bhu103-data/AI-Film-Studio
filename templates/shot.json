@@ -1,0 +1,66 @@
+{
+  "shot_id": "SC01-SH001",
+  "status": "planned",
+  "version": 1,
+  "story_purpose": "",
+  "character_asset_ids": [],
+  "wardrobe_ids": [],
+  "location_asset_id": null,
+  "look_id": null,
+  "time_weather": "",
+  "screen_direction": "",
+  "camera": {
+    "framing": "",
+    "equivalent_lens_mm": null,
+    "position": "",
+    "movement": "",
+    "lighting": ""
+  },
+  "core_action": "",
+  "start_state": "",
+  "end_state": "",
+  "eyeline": "",
+  "previous_shot": null,
+  "next_shot": null,
+  "continuity_notes": [],
+  "dialogue": {
+    "speaker": null,
+    "line_en": "",
+    "voice_id": null,
+    "performance": "",
+    "actual_recording_verified": false
+  },
+  "audio_cues": [],
+  "subtitle": {
+    "candidate_text": "",
+    "in_ms": null,
+    "out_ms": null,
+    "verified_against_audio": false
+  },
+  "generation_duration_s": null,
+  "edit_duration_s": null,
+  "prompt_en": "",
+  "negative_constraints": [],
+  "model": null,
+  "actual_media_path": null,
+  "qc": {
+    "status": "pending",
+    "evidence": [],
+    "hard_failures": [],
+    "repair_attempts": 0
+  },
+  "start_ms": null,
+  "end_ms": null,
+  "reference_bindings": [],
+  "dependencies": [],
+  "risk_tags": [],
+  "quote_credits": null,
+  "job_id": null,
+  "request_fingerprint": null,
+  "actual_native_format": null,
+  "transition_overlap_ms": 0,
+  "audio_policy": {
+    "music": false,
+    "narration": false
+  }
+}
