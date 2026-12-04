@@ -18,7 +18,7 @@ def validate(p,shots):
         check(p.get('allow_paid_fallback') is False,'paid fallback must be disabled')
         check(p.get('allow_free_gens_counters') is False,'separate free counters must not be used automatically')
         check(not p.get('permissions',{}).get('paid_generation'),'paid generation permission conflicts with free-only mode')
-    if p.get('schema_version')=='9.2':
+    if p.get('schema_version') in ('9.2','9.3'):
         check(p.get('funding_policy')=='verified_unlimited_only','V9.2 default funding must remain unlimited only')
         check(p.get('engine_preference')=='higgsfield','default engine must be Higgsfield')
         check(p.get('required_entitlement')=='higgsfield_3day_unlimited_trial','incorrect entitlement')
@@ -34,6 +34,13 @@ def validate(p,shots):
         check(q is None or (isinstance(q,int) and q>0),'invalid account queue limit')
         if isinstance(q,int) and q>0:
             check(len(p.get('active_jobs',[]))+len(p.get('unknown_submission_jobs',[]))<=q,'queue capacity exceeded')
+    if p.get('schema_version')=='9.3':
+        check(p.get('generation_duration_policy')=='max_verified_unlimited_useful_duration','maximum verified free duration policy required')
+        check(p.get('duration_limit_recheck_required') is True,'live duration eligibility check required')
+        check(p.get('preserve_final_runtime') is True,'final runtime must be preserved')
+        check(p.get('allow_shorter_for_user_or_quality') is True,'shorter justified shots must remain possible')
+        d=p.get('verified_free_duration_limit_seconds')
+        check(d is None or (isinstance(d,int) and not isinstance(d,bool) and d>0),'invalid verified duration limit')
     end=0
     assets={a.get('id') for a in p.get('assets',[]) if isinstance(a,dict) and a.get('id')}
     for s in shots:

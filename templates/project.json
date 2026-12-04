@@ -38,7 +38,7 @@
     "award_review": null
   },
   "pending": [],
-  "schema_version": "9.2",
+  "schema_version": "9.3",
   "mode": "quality",
   "execution": "plan_only",
   "concept_candidates": [],
@@ -71,5 +71,14 @@
   "account_queue_limit": null,
   "active_jobs": [],
   "unknown_submission_jobs": [],
-  "allow_dependency_bypass": false
+  "allow_dependency_bypass": false,
+  "generation_duration_policy": "max_verified_unlimited_useful_duration",
+  "duration_limit_recheck_required": true,
+  "allow_shorter_for_user_or_quality": true,
+  "preserve_final_runtime": true,
+  "duration_snapshot_seconds": {
+    "seedance_2_5": 30,
+    "seedance_2_0": 15
+  },
+  "verified_free_duration_limit_seconds": null
 }
