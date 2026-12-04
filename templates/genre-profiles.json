@@ -1,0 +1,181 @@
+{
+  "version": "9.4",
+  "profiles": {
+    "brand_ad": {
+      "label": "品牌广告/奢侈品",
+      "approach": "品牌承诺、受众、情绪记忆点；真实产品英雄镜头、材质微距、统一光色，品牌结尾按brief设计。",
+      "criteria": [
+        "brand_fidelity",
+        "product_geometry_packaging",
+        "brand_message",
+        "material_lighting",
+        "memorability",
+        "endcard_legibility"
+      ],
+      "hard_fail": "错误品牌/产品/标识，虚构功效"
+    },
+    "product_ad": {
+      "label": "产品广告/电商/UGC",
+      "approach": "需求→真实演示→可核实利益点→经授权CTA；自然UGC或精致商业片按要求选，不伪造评价。",
+      "criteria": [
+        "product_fidelity",
+        "demo_accuracy",
+        "claim_evidence",
+        "benefit_clarity",
+        "audience_fit",
+        "cta_fit"
+      ],
+      "hard_fail": "虚构价格、评价、效果或误导性前后对比"
+    },
+    "promo": {
+      "label": "企业/学校/活动/旅游宣传",
+      "approach": "目标受众→具体价值→证据→行动信息；先锁定真实机构、地点、品牌、事实。",
+      "criteria": [
+        "message_clarity",
+        "fact_accuracy",
+        "identity_location_fidelity",
+        "audience_relevance",
+        "information_hierarchy",
+        "cta_or_takeaway"
+      ],
+      "hard_fail": "虚构地点、活动、资质、统计或承诺"
+    },
+    "sci_fi": {
+      "label": "科幻/超现实",
+      "approach": "世界规则、人物代价、视觉母题、因果递进；先试拍高风险物理和视效。",
+      "criteria": [
+        "world_rule_consistency",
+        "physics_vfx",
+        "scale_and_space",
+        "human_stakes",
+        "concept_payoff",
+        "continuity"
+      ],
+      "hard_fail": "世界规则矛盾，关键视效穿模，人物目标丢失"
+    },
+    "drama": {
+      "label": "剧情/情感/爱情",
+      "approach": "人物选择、关系变化、潜台词、自然表演；反应镜头和空间关系组织节奏。",
+      "criteria": [
+        "character_motivation",
+        "performance_subtext",
+        "relationship_arc",
+        "dialogue_naturalness",
+        "emotional_payoff",
+        "continuity"
+      ],
+      "hard_fail": "动机断裂、关系漂移、重要台词失真"
+    },
+    "thriller": {
+      "label": "悬疑/惊悚/恐怖",
+      "approach": "信息控制、视点、悬念释放；光影、画外音及静默服务悬念。",
+      "criteria": [
+        "suspense_logic",
+        "reveal_timing",
+        "atmosphere",
+        "sound_tension",
+        "spatial_continuity",
+        "payoff"
+      ],
+      "hard_fail": "关键线索矛盾或提前泄露"
+    },
+    "action": {
+      "label": "动作/冒险",
+      "approach": "目标、动作地理、预备和结果、惯性与接触；拆分复杂镜头。",
+      "criteria": [
+        "action_geography",
+        "cause_effect",
+        "motion_physics",
+        "impact_sound",
+        "readability",
+        "stakes"
+      ],
+      "hard_fail": "动作方向混乱、关键接触或因果错误"
+    },
+    "comedy": {
+      "label": "喜剧/讽刺",
+      "approach": "人物视点、预期反转、表演停顿和反应升级。",
+      "criteria": [
+        "setup_payoff",
+        "timing",
+        "performance",
+        "comic_escalation",
+        "tone",
+        "originality"
+      ],
+      "hard_fail": "关键笑点无铺垫或依赖错误事实"
+    },
+    "documentary": {
+      "label": "纪录片/纪实",
+      "approach": "来源与采访证据、时地核实；AI重演与真实素材明确区分。",
+      "criteria": [
+        "source_traceability",
+        "factual_accuracy",
+        "reconstruction_disclosure",
+        "context_fairness",
+        "sound_intelligibility",
+        "narrative_clarity"
+      ],
+      "hard_fail": "把合成素材当真实影像、虚构采访"
+    },
+    "trailer": {
+      "label": "预告片/概念预告",
+      "approach": "类型承诺、核心冲突、节奏升级；保留悬念和原作事实。",
+      "criteria": [
+        "hook",
+        "genre_promise",
+        "editorial_rhythm",
+        "spoiler_control",
+        "title_accuracy",
+        "final_impression"
+      ],
+      "hard_fail": "未经授权剧透、虚构发行信息"
+    },
+    "music_visual": {
+      "label": "音乐视觉/时尚/艺术",
+      "approach": "视觉母题、造型和节奏；未经授权不加音乐。",
+      "criteria": [
+        "visual_motif",
+        "rhythm_design",
+        "style_coherence",
+        "performance",
+        "audio_rights",
+        "visual_payoff"
+      ],
+      "hard_fail": "未经授权音乐、核心风格漂移"
+    },
+    "animation": {
+      "label": "动画/风格化/奇幻",
+      "approach": "按用户指定媒介锁定造型、材质、运动、色彩和世界规则。",
+      "criteria": [
+        "style_fidelity",
+        "character_design",
+        "motion_language",
+        "world_consistency",
+        "composition",
+        "story_clarity"
+      ],
+      "hard_fail": "擅自改变画风、人物或运动规则"
+    },
+    "educational": {
+      "label": "教学/解释/公益",
+      "approach": "目标知识或行动、逐层示范、事实核实及可读性。",
+      "criteria": [
+        "fact_accuracy",
+        "instruction_sequence",
+        "comprehension",
+        "diagram_text_accuracy",
+        "accessibility",
+        "takeaway"
+      ],
+      "hard_fail": "错误步骤、误导说明或关键文字不可读"
+    }
+  },
+  "thresholds": {
+    "universal_min": 54,
+    "genre_min": 54,
+    "criterion_min": 8,
+    "technical_min": 95,
+    "hard_failures_allowed": 0
+  }
+}
