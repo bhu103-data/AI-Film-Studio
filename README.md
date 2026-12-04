@@ -23,3 +23,6 @@ Higgsfield工具的公开指南及当前会话的工具定义已检查；未实�
 
 ## V9.4 类型专项制作与验收
 先读取 references/genre-director.md 与 templates/genre-profiles.json；在 G0 锁定主类型、辅助类型、视觉风格及各六项专项检查。G6 在通用电影评审之上逐套评估专项，通用及各专项均>=54/60、各项>=8，技术>=95/100，无硬失败，实际媒体证据必需。不达标则修复或PARTIAL/BLOCKED。保留全部无限免费、最大并发和有效时长限制。
+
+## AI Personal Studio V2.0 — 全领域总控
+涉及电影以外的个人项目，或同时涉及多个专项时，先读 [personal-studio/SKILL.md](personal-studio/SKILL.md)、[路由表](personal-studio/registry.json) 与 [专项验收](personal-studio/quality-gates.md)。它继承 AI Creative Studio V1.0 的协调规则，不替代电影或项目专项技能。只保存路由和规范，不存个人简历、邮件、申请文件或凭据。电影 Skill 的当前版本、严格免费额度及并发约束保持有效。
