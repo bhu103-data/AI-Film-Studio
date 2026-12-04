@@ -18,7 +18,7 @@ def validate(p,shots):
         check(p.get('allow_paid_fallback') is False,'paid fallback must be disabled')
         check(p.get('allow_free_gens_counters') is False,'separate free counters must not be used automatically')
         check(not p.get('permissions',{}).get('paid_generation'),'paid generation permission conflicts with free-only mode')
-    if p.get('schema_version') in ('9.2','9.3'):
+    if p.get('schema_version') in ('9.2','9.3','9.4'):
         check(p.get('funding_policy')=='verified_unlimited_only','V9.2 default funding must remain unlimited only')
         check(p.get('engine_preference')=='higgsfield','default engine must be Higgsfield')
         check(p.get('required_entitlement')=='higgsfield_3day_unlimited_trial','incorrect entitlement')
@@ -34,7 +34,7 @@ def validate(p,shots):
         check(q is None or (isinstance(q,int) and q>0),'invalid account queue limit')
         if isinstance(q,int) and q>0:
             check(len(p.get('active_jobs',[]))+len(p.get('unknown_submission_jobs',[]))<=q,'queue capacity exceeded')
-    if p.get('schema_version')=='9.3':
+    if p.get('schema_version') in ('9.3','9.4'):
         check(p.get('generation_duration_policy')=='max_verified_unlimited_useful_duration','maximum verified free duration policy required')
         check(p.get('duration_limit_recheck_required') is True,'live duration eligibility check required')
         check(p.get('preserve_final_runtime') is True,'final runtime must be preserved')
@@ -61,6 +61,19 @@ def validate(p,shots):
     if p.get('status')=='ready':
         r=p.get('qc',{}).get('award_review') or {}; c=r.get('criteria',{}); scores=[v.get('score') for v in c.values()]
         check(bool(shots) and all(s.get('qc',{}).get('status')=='passed' for s in shots) and r.get('actual_media_reviewed') and not r.get('hard_failures') and len(scores)==6 and all(isinstance(x,(int,float)) and 8<=x<=10 for x in scores) and sum(x for x in scores if isinstance(x,(int,float)))>=54,'ready status without qualifying actual review')
+    if p.get('schema_version')=='9.4' and p.get('status')=='ready':
+        route=p.get('genre_route') or {}; primary=route.get('primary'); types=[primary]+route.get('secondary',[])
+        check(bool(primary) and len(types)==len(set(types)),'genre route must be locked')
+        qc=p.get('qc',{}); tech=qc.get('technical_review') or {}
+        check(tech.get('actual_media_reviewed') is True and isinstance(tech.get('score'),(int,float)) and 95<=tech['score']<=100 and bool(tech.get('evidence')) and not tech.get('hard_failures'),'technical highest-quality gate failed')
+        check(not qc.get('hard_failures'),'project hard failures remain')
+        for genre in types:
+            review=(qc.get('genre_reviews') or {}).get(genre) or {}
+            criteria=review.get('criteria') or {}; locked=(route.get('locked_criteria') or {}).get(genre) or []
+            check(len(locked)==6 and len(set(locked))==6 and set(criteria)==set(locked),'genre criteria missing or changed')
+            scores=[v.get('score') for v in criteria.values()]
+            check(review.get('actual_media_reviewed') is True and not review.get('hard_failures') and len(scores)==6 and all(isinstance(x,(int,float)) and 8<=x<=10 for x in scores) and sum(x for x in scores if isinstance(x,(int,float)))>=54 and all(bool(v.get('evidence')) for v in criteria.values()),'genre highest-quality gate failed')
+        check(all(bool(v.get('evidence')) for v in ((qc.get('award_review') or {}).get('criteria') or {}).values()),'universal review evidence missing')
     return errors
 if __name__=='__main__':
     p=json.loads(Path(sys.argv[1]).read_text());shots=json.loads(Path(sys.argv[2]).read_text());e=validate(p,shots)
