@@ -10,23 +10,58 @@
     },
     {
       "repo": "AI-Film-Studio",
-      "commit": "ea8dc878ec6c433424411388a9ce6718481dc2ba",
+      "commit": "8b3effa9c544e21fd58c1c5efa8f491f2a08136d",
+      "path": "SKILL.md",
+      "blob": "60640a40aa4c150fa4c4975cf3ac4b07c8e1612e",
+      "stage": "draft"
+    },
+    {
+      "repo": "AI-Film-Studio",
+      "commit": "8b3effa9c544e21fd58c1c5efa8f491f2a08136d",
+      "path": "references/seedance-intent-adapter.md",
+      "blob": "126148e0bb40bb3e3139fc25fb97458671317f04",
+      "stage": "draft"
+    },
+    {
+      "repo": "AI-Film-Studio",
+      "commit": "8b3effa9c544e21fd58c1c5efa8f491f2a08136d",
       "path": "integration/creative-studio/SKILL.md",
-      "blob": "836aaff8e6f101f9adf40c4eee005ae15ef29468",
+      "blob": "eca33b11a6431181679e75184d686b7a944655e1",
+      "stage": "draft"
+    },
+    {
+      "repo": "AI-Film-Studio",
+      "commit": "8b3effa9c544e21fd58c1c5efa8f491f2a08136d",
+      "path": "integration/creative-studio/handoff.md",
+      "blob": "83a2c477c3ffa221f22aeb98be51e400fcf78e5c",
+      "stage": "draft"
+    },
+    {
+      "repo": "AI-Film-Studio",
+      "commit": "8b3effa9c544e21fd58c1c5efa8f491f2a08136d",
+      "path": "integration/creative-studio/templates/计划书.md",
+      "blob": "9fd69b331446036dcf5040ec419e4200b3fa5df1",
+      "stage": "draft"
+    },
+    {
+      "repo": "AI-Film-Studio",
+      "commit": "8b3effa9c544e21fd58c1c5efa8f491f2a08136d",
+      "path": "integration/creative-studio/templates/进度.md",
+      "blob": "edfa988163146357e3ad32d3643cdf60f1253b71",
       "stage": "draft"
     },
     {
       "repo": "patrol-flight-sim",
-      "commit": "21c071aa0b016f6e958778d8e2ea4a3c860f84af",
+      "commit": "94ec572a82db636d318f7b65d107d8a604afa41d",
       "path": ".agents/skills/patrol-render-studio/SKILL.md",
-      "blob": "f90ada8be23665d0e9b7139fef8f0fad9dd02f57",
+      "blob": "591c882678e43da790ce2d5b6c53b1818a548c16",
       "stage": "draft"
     },
     {
       "repo": "pixel-shader-switches",
-      "commit": "90a78e57ab62c245321720fac8511a9c05861dac",
+      "commit": "318483bbbbbe3a22ebfa786d206d5115c850910b",
       "path": ".agents/skills/pixel-studio/SKILL.md",
-      "blob": "aa526ecac72686a74ca245161b6fc4c3c84a972a",
+      "blob": "640cf13f78861503e21f4df5a814df1dfb6b0bfd",
       "stage": "draft"
     }
   ],
