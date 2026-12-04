@@ -1,10 +1,10 @@
 {
-  "version": "2.0",
+  "version": "2.1",
   "default_route": "other",
   "routes": {
     "film": {
       "trigger": "电影、广告片、宣传片、分镜、人物定妆、SOVELITH",
-      "source": "../SKILL.md",
+      "source": "../SKILL.md; ../references/asset-library.md; ../references/seedance-intent-adapter.md",
       "execution": "读取当前电影 Skill、类型专项及项目锁定协议；无限免费、最大合法队列、最长有效时长。",
       "acceptance": "已锁定人物/产品/剧情、实际视听证据、专项与通用评分、零硬失败。"
     },
@@ -85,5 +85,6 @@
     "auto_delete": false,
     "allow_unverified_claims": false,
     "mandatory_evidence": true
-  }
+  },
+  "handoff": "handoff.md"
 }

@@ -1,9 +1,9 @@
 ---
 name: ai-personal-studio
 description: Route the user's film, web, game development, career, academic, data, software and administrative work to appropriate specialized skills and evidence-based quality gates.
-version: 2.0
+version: 2.1
 ---
-# AI Personal Studio V2.0 — personal project orchestration
+# AI Personal Studio V2.1 — personal project orchestration
 Trigger on relevant project creation, refinement, repair, integration or QA. Identify the named project and route with registry.json; read its latest source skill, project constraints and current revision before editing. Preserve accepted deliverables, existing functionality, aesthetic, provenance and user approvals. Never replace a specialized skill with this generic coordinator.
 
 1. Inventory actual accessible files, Git revision, open work, tools, costs, assets and existing tests; distinguish historical notes from verified current evidence. If source is missing, do not reconstruct as if inherited. Use project adapter; record scope and assumptions.
@@ -14,4 +14,7 @@ Trigger on relevant project creation, refinement, repair, integration or QA. Ide
 6. Deliver source diff, evidence, performance and license records, outstanding limitations, reversible rollback, actual spend, and next steps. Do not conflate local tests with deployed results. User-specific project constraints override defaults.
 
 ## 全领域扩展（最新规则）
-用户要求个人近期及未来项目自动路由，详见 registry.json 与 quality-gates.md。先判断是否为实际项目任务；普通问答不启动重流程。简历、游戏、网页、电影、申请、课程、数据、软件、行政等按各自专项规范执行，跨领域组合但不混用验收指标。先读取真实文件和最新版本；缺少专项Skill时在本次任务建立适用标准并明确标为新方案，不冒称已安装或已继承。对已有任务默认保留用户确认的全部成果、审批边界、身份和费用限制。任何项目都不得将最高质量等同于付费授权、提交、发布或无限重试。影视/图片生成继承上级电影Skill的严格无限免费规则；代码、简历、数据等优先免费适用的本地或已授权工具，不必调用Higgsfield。所有新增源文件保持私有；不要将个人简历原件、凭据、邮件或申请信息写入代码仓库。不要无关地改动其他项目。跨对话自动执行需真实可用的宿主、连接与授权，不声称永久安装。
+用户要求个人近期及未来项目自动路由，详见 registry.json 与 quality-gates.md。先判断是否为实际项目任务；普通问答不启动重流程。简历、游戏、网页、电影、申请、课程、数据、软件、行政等按各自专项规范执行，跨领域组合但不混用验收指标。先读取真实文件和最新版本；缺少专项Skill时在本次任务建立适用标准并明确标为新方案，不冒称已安装或已继承。对已有任务默认保留用户确认的全部成果、审批边界、身份和费用限制。任何项目都不得将最高质量等同于付费授权、提交、发布或无限重试。影视/图片生成继承上级电影Skill的严格无限免费规则；代码、简历、数据等优先免费适用的本地或已授权工具，不必调用Higgsfield。项目私人源文件与工作记录保持私有；公开仓库仅放可公开的通用规范和空白模板；不要将个人简历原件、凭据、邮件或申请信息写入代码仓库。不要无关地改动其他项目。跨对话自动执行需真实可用的宿主、连接与授权，不声称永久安装。
+
+## 统一交接、版本与跨领域验收
+必读 `handoff.md`；在授权项目空间使用 `../templates/计划书.md` 与 `../templates/进度.md`。先识别任务意图和项目，核实当前版本与实际媒体或代码，再确定依赖及最小有效执行。记录权威源的 commit 与内容哈希，若源缺失或权限不足则标阻塞，不以未核实旧副本替代。网页保留品牌与真实功能，检查表单、视频、3D加载与降级、键盘、触摸、减弱动画、性能；WebKit 不能替代真实 Safari 测试。渲染项目采用固定机位、seed、时间、天气、质量对比与帧时间分布，软件渲染FPS不冒充硬件成绩；像素艺术不套写实规则。电影读取根 Skill 和 Seedance 意图优先导演适配。自动跟进只在实际已授权调度环境内执行；不启动收费工作流、不重复未知请求。不得将内部评分冒充获奖认证。

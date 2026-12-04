@@ -1,6 +1,6 @@
 # Higgsfield engine adapter
 
-> V9.2 funding gate: `references/ultra-free.md` is mandatory. All default generation must use only the current Higgsfield 3-day unlimited trial (`use_unlim=true`); no limited free counters, ordinary credits, alternative engines or paid fallback. Any other funding source requires explicit bounded authorization for the current request only. If unavailable or uncertain, block generation and preserve assets. Quality requirements do not imply spending consent. Free local non-generation postproduction and planning may continue.
+> Mandatory funding gate: `references/ultra-free.md` is mandatory. All default generation must use only the current Higgsfield 3-day unlimited trial (`use_unlim=true`); no limited free counters, ordinary credits, alternative engines or paid fallback. Any other funding source requires explicit bounded authorization for the current request only. If unavailable or uncertain, block generation and preserve assets. Quality requirements do not imply spending consent. Free local non-generation postproduction and planning may continue.
 官方文档：https://higgsfield.ai/blog/cinema-studio-4-0-complete-guide (2026-10-27)；https://higgsfield.ai/creator-hub/help-center/tools/how-do-i-use-cinema-studio；https://higgsfield.ai/creator-hub/help-center/tools/which-higgsfield-tool-should-i-use
 官方说明：Cinema Studio 4.0 提供题材、年代、节奏、摄影机/镜头风格、光圈、运镜、灯光、色板、表演和参考资产控制，以及原生声音；网页指南称单次最长30秒、最高1080p，API能力可能不同。参数随模型、版本和渠道变化，不硬编码接口名、价格或分辨率。Supercomputer 可用时可协调计划；Canvas 可用时串联工作流，不能假设当前连接器支持所有网页功能。
 
@@ -18,5 +18,5 @@ SCENE CONTEXT / STORY PURPOSE; ACTIVE REFERENCES (exact ID, scope: identity/outf
 ## Contest mode
 Only when user specifically requests submission. Recheck current official rules before generating assets; use designated contest project, record creation window, model/asset provenance, audio rights, permitted external editing. Do not change privacy or submit/publish without explicit permission. Contest rules vary; prior winners do not imply eligibility in later contests. Normal films do not require contest project or public prompts.
 
-## V9.3 最大免费有效生成时长（与最大队列同时执行）
+## 最大免费有效生成时长（与最大队列同时执行）
 在用户未另指定生成片段时长时，默认请求当前任务所选 Higgsfield 模型、模式、分辨率及三天无限权益实际允许的最长有效生成时长；不得仅因旧默认5秒或4–8秒而缩短。每次先查实时模型限制和免费适用条件，不能把标称上限当免费承诺。当前能力快照：Seedance 2.5 允许4–30秒整数，优先争取30秒；Seedance 2.0 允许4–15秒整数（仍遵守仅在明确需要原生4K等工具路由条件下选用），优先争取15秒。若最长配置不免费或不可用，按已证实的免费组合选择次长有效时长，禁止积分回退。原生时长与成片剪辑时长分别记录。长片按可控连续段落规划，优先在单次长生成中利用明确时间段的连续表演或模型支持的多镜头叙事，先锁定人物、服装、空间、声音和前后帧；用户已确认的总时长、镜头节拍及剧情顺序优先，不把30秒素材强行拉长、重复或塞入成片。短片、指定时长、短风险试拍、快速动作、口型、人物接触等只有在用户要求、连续性或画质风险确有需要时可用更短免费时长，说明原因；合格长片段可精剪，必要时仅修复局部。实际生成时长和队列容量同时最大化：每个独立合格任务使用最长有效免费时长，按实际允许空位并行，空位释放后补充下一批，禁止为填时长或队列制造无用素材。无免费权益即停止生成，任何特殊收费额度仍须当前任务明确授权。此节覆盖旧文档中的默认4–8秒生成、无需填充最大时长等冲突表述；成片默认时长及质量标准不变。
