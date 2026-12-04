@@ -12,7 +12,7 @@
   "allow_free_gens_counters": false,
   "entitlement_recheck_required": true,
   "entitlement_snapshot": null,
-  "schema_version": "9.3",
+  "schema_version": "10.0",
   "required_entitlement": "higgsfield_3day_unlimited_trial",
   "generation_use_unlim": true,
   "allow_other_generation_engines": false,

@@ -61,7 +61,7 @@
     "technical_review": null
   },
   "pending": [],
-  "schema_version": "9.4",
+  "schema_version": "10.0",
   "mode": "quality",
   "execution": "plan_only",
   "concept_candidates": [],

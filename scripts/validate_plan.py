@@ -18,8 +18,9 @@ def validate(p,shots):
         check(p.get('allow_paid_fallback') is False,'paid fallback must be disabled')
         check(p.get('allow_free_gens_counters') is False,'separate free counters must not be used automatically')
         check(not p.get('permissions',{}).get('paid_generation'),'paid generation permission conflicts with free-only mode')
-    if p.get('schema_version') in ('9.2','9.3','9.4'):
-        check(p.get('funding_policy')=='verified_unlimited_only','V9.2 default funding must remain unlimited only')
+    check(p.get('schema_version')=='10.0','current project schema 10.0 required')
+    if p.get('schema_version')=='10.0':
+        check(p.get('funding_policy')=='verified_unlimited_only','default funding must remain unlimited only')
         check(p.get('engine_preference')=='higgsfield','default engine must be Higgsfield')
         check(p.get('required_entitlement')=='higgsfield_3day_unlimited_trial','incorrect entitlement')
         check(p.get('generation_use_unlim') is True,'unlimited flag must be true')
@@ -34,7 +35,7 @@ def validate(p,shots):
         check(q is None or (isinstance(q,int) and q>0),'invalid account queue limit')
         if isinstance(q,int) and q>0:
             check(len(p.get('active_jobs',[]))+len(p.get('unknown_submission_jobs',[]))<=q,'queue capacity exceeded')
-    if p.get('schema_version') in ('9.3','9.4'):
+    if p.get('schema_version')=='10.0':
         check(p.get('generation_duration_policy')=='max_verified_unlimited_useful_duration','maximum verified free duration policy required')
         check(p.get('duration_limit_recheck_required') is True,'live duration eligibility check required')
         check(p.get('preserve_final_runtime') is True,'final runtime must be preserved')
@@ -61,7 +62,7 @@ def validate(p,shots):
     if p.get('status')=='ready':
         r=p.get('qc',{}).get('award_review') or {}; c=r.get('criteria',{}); scores=[v.get('score') for v in c.values()]
         check(bool(shots) and all(s.get('qc',{}).get('status')=='passed' for s in shots) and r.get('actual_media_reviewed') and not r.get('hard_failures') and len(scores)==6 and all(isinstance(x,(int,float)) and 8<=x<=10 for x in scores) and sum(x for x in scores if isinstance(x,(int,float)))>=54,'ready status without qualifying actual review')
-    if p.get('schema_version')=='9.4' and p.get('status')=='ready':
+    if p.get('schema_version')=='10.0' and p.get('status')=='ready':
         route=p.get('genre_route') or {}; primary=route.get('primary'); types=[primary]+route.get('secondary',[])
         check(bool(primary) and len(types)==len(set(types)),'genre route must be locked')
         qc=p.get('qc',{}); tech=qc.get('technical_review') or {}
