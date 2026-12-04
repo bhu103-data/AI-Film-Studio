@@ -56,10 +56,12 @@
     "hard_failures": [],
     "score": null,
     "actual_review": false,
-    "award_review": null
+    "award_review": null,
+    "genre_reviews": {},
+    "technical_review": null
   },
   "pending": [],
-  "schema_version": "9.3",
+  "schema_version": "9.4",
   "mode": "quality",
   "execution": "plan_only",
   "concept_candidates": [],
@@ -101,5 +103,21 @@
     "seedance_2_5": 30,
     "seedance_2_0": 15
   },
-  "verified_free_duration_limit_seconds": null
+  "verified_free_duration_limit_seconds": null,
+  "genre_route": {
+    "primary": "sci_fi",
+    "secondary": [],
+    "style": "grounded photorealism",
+    "purpose": "narrative short",
+    "locked_criteria": {
+      "sci_fi": [
+        "world_rule_consistency",
+        "physics_vfx",
+        "scale_and_space",
+        "human_stakes",
+        "concept_payoff",
+        "continuity"
+      ]
+    }
+  }
 }
