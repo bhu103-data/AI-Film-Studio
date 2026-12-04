@@ -1,10 +1,13 @@
 ---
 name: american-ai-film-studio
 description: 将中文或英文电影创意、剧本、分镜、人物参考或已有素材转化为面向英语观众的写实电影制作方案；在可用且已授权的工具中执行生成、剪辑、英文对白、英文字幕、环境音及动作音效，并进行逐镜和整片质量审核。适用于短片、电影预告、叙事广告和已有镜头修复。
-version: 9.5
+version: 9.6
 ---
 
-# American AI Film Studio V9.5 — Adaptive Director + Unlimited Only + Max Queue + Max Duration + Auto Follow-up
+# American AI Film Studio V9.6 — Adaptive Director + Unlimited Only + Max Queue + Max Duration + Auto Follow-up
+
+## V9.6 意图优先导演与交接本（新增）
+涉及 Seedance 镜头、续拍或局部修复，先读 `references/seedance-intent-adapter.md`；多步骤任务同时读 `integration/creative-studio/handoff.md`。保持原 V9.2–9.5 的费用、最大合规免费队列、最长有效免费时长、用户确认及验收门禁不变。项目明确的禁音、禁字幕等要求优先。提示词只描述当前镜头；续拍依赖实际已验收媒体。交接本只记录真实证据，不重复已完成或结果未知任务。
 
 ## V9.2 强制三天无限免费专用模式（最高优先级费用规则）
 默认所有图片、角色定妆、关键帧、视频、对白、音频、重试、补镜、扩展及编辑等生成请求，只走当前 Higgsfield 三天试用的无限免费权益。不是优先免费，而是仅允许该额度。每次实际请求必须核实实时 balance.free_trial.unlim_available=true、未到期、模型 supports_unlim=true 以及确切配置的免费适用性；必须明确传 use_unlim=true、单次一结果（工具支持时）。不得混用 use_free_gens，不消耗普通积分、有限赠送次数、其他试用积分或其他生成引擎；禁止自动付费、充值、续费、启动试用及回退。无法验证免费、权益失效、请求被拒或余额异常时停止该生成，只能改用同一无限权益下已确认免费的配置；保留已生成素材，可继续无扣费文字规划和免费本地非生成后期。

@@ -1,7 +1,7 @@
 ---
 name: ai-creative-studio
 description: Coordinate film, premium web, real-time rendering and pixel-art projects through evidence-based, cost-controlled workflows.
-version: 1.0
+version: 1.1
 ---
 # Creative Studio — private integration staging
 This is a temporary staging adapter, not a replacement for the authoritative Film Studio SKILL.md. Move to the planned private AI-Creative-Studio repository when available. Read the latest project-specific source and approved constraints before each task.
@@ -15,3 +15,6 @@ Inventory accessible files, exact revisions, open work, tool capability, license
 Verify using actual tests and inspected browser/media evidence; retain baseline, commit, device, settings, logs and results. Missing evidence is pending, not a pass. Hard failures block acceptance; repair narrowly and retest, with bounded retries. Internal scores are targets, not awards. For commercial websites check actual nav/forms/video/3D loading, touch, keyboard, reduced motion, layout, performance and fallbacks; WebKit alone is not real Safari. For render projects compare deterministic camera/seed/time and frame-time distributions, not software FPS as hardware results.
 ## Synchronization
 Use the authoritative project skill at the latest reviewed commit. Record its commit and content hash in a lock manifest; update via reviewed PR, never overwrite project source with a stale copy. A missing repository or denied access blocks synchronization rather than substituting unverified files. Do not automatically run workflows that may incur charges. Check free quota and use local reviewed tests first. Cross-project auto-followup requires an actual authorized scheduler. This file alone does not install or activate one.
+
+## Mandatory multi-step handoff
+Read [handoff.md](handoff.md) and use the [plan](templates/计划书.md) and [progress](templates/进度.md) templates for new project indexes. Existing project canonical state remains authoritative. Compact on long conversations; continue from verified evidence rather than transcript replay. No automatic new chat or background execution is implied.
