@@ -1,6 +1,6 @@
 # One-command orchestration
 
-> V9.2 funding gate: `references/ultra-free.md` is mandatory. All default generation must use only the current Higgsfield 3-day unlimited trial (`use_unlim=true`); no limited free counters, ordinary credits, alternative engines or paid fallback. Any other funding source requires explicit bounded authorization for the current request only. If unavailable or uncertain, block generation and preserve assets. Quality requirements do not imply spending consent. Free local non-generation postproduction and planning may continue.
+> Mandatory funding gate: `references/ultra-free.md` is mandatory. All default generation must use only the current Higgsfield 3-day unlimited trial (`use_unlim=true`); no limited free counters, ordinary credits, alternative engines or paid fallback. Any other funding source requires explicit bounded authorization for the current request only. If unavailable or uncertain, block generation and preserve assets. Quality requirements do not imply spending consent. Free local non-generation postproduction and planning may continue.
 Input may be one sentence: “制作一部纽约反重力电影，30秒，电影级”。 Route by requested deliverable; default creative-only short 30–60s, English dialogue, subtitle, ambience, Foley, plot effects, 16:9, target 24fps, no BGM/no narration. Noncritical blanks auto-fill, disclose in final. No new character approval needed if locked assets or explicit auto-casting permission; otherwise request first casting confirmation. User request controls genre/style/length.
 
 State machine: BRIEF → CONCEPT → SCRIPT → ASSETS → ANIMATIC → QUOTED → AUTHORIZED → PILOT → RENDER → SHOT_QC → PICTURE_LOCK → AUDIO_SUBS → FILM_QC → READY. `BLOCKED`/`PARTIAL` are valid outputs; resume from last verified checkpoint. In planning-only tasks stop before render. Every transition records actual artifacts, decisions, outstanding issue, and timestamp if available. No promises of background work. Avoid repeating questions; batch only genuinely required approvals (new cast + budget if applicable). Use approved budget ledger across retries; no repeated confirmation within a valid authorized scope except when host requires it.
@@ -11,11 +11,11 @@ After PICTURE_LOCK, actual words/timecode drive subtitles; separate DX/ambience/
 
 Three modes: `quality` default, prioritize story and pilot; `fast_preview` shorter low-risk scene / fewer variants, only when asked; `festival` eligibility preflight and six-dimension independent review; no automatic submissions. All modes enforce locks and authorization.
 
-## V9.2 最大可用免费队列（默认自动执行）
+## 最大可用免费队列（默认自动执行）
 用户要求在实际制作时尽量占满 Higgsfield 合规可用的无限免费生成队列。先读取当前权益、模型和实际可用队列容量（如工具公开），扣除已在途及结果未知的任务；优先已锁定参考资产、已通过风险试拍的必要镜头，以及确实独立的图片、视频、音频任务。所有批次逐项传 use_unlim=true、每项一个结果；当前 image/video/audio batch 接口每批最多6项，6是接口批量上限，不是账户并发保证。若账户容量未知，以最多6个独立任务的单批作为初始上限（不额外提交测试任务），按服务实际接受量及限流反馈调节；不能确认更多空位时，不盲目叠加批次。若明确容量超过6，可分多批填充已证实空位。使用 jobs_wait 每组最多8个已知ID，尊重 poll_after_seconds；每次确认释放空位且权益仍有效时，补入下一批必要任务。遇队列满、429、权益不足、拒绝或未知提交结果，停止新提交并按服务指引等待/核实；绝不重复未知任务、绕过限流、跨账号规避或切换收费模式。保留 shot_id、index、job_id、请求指纹、依赖和状态；已合格素材不重做。需要前一镜头/参考图或用户确认的任务必须等待依赖完成，不能为了占队列牺牲一致性。不制造无用任务；当前任务结束时停止。仅在当前可用执行期间推进，不承诺后台持续补队列。
 
-## V9.3 最大免费有效生成时长（与最大队列同时执行）
+## 最大免费有效生成时长（与最大队列同时执行）
 在用户未另指定生成片段时长时，默认请求当前任务所选 Higgsfield 模型、模式、分辨率及三天无限权益实际允许的最长有效生成时长；不得仅因旧默认5秒或4–8秒而缩短。每次先查实时模型限制和免费适用条件，不能把标称上限当免费承诺。当前能力快照：Seedance 2.5 允许4–30秒整数，优先争取30秒；Seedance 2.0 允许4–15秒整数（仍遵守仅在明确需要原生4K等工具路由条件下选用），优先争取15秒。若最长配置不免费或不可用，按已证实的免费组合选择次长有效时长，禁止积分回退。原生时长与成片剪辑时长分别记录。长片按可控连续段落规划，优先在单次长生成中利用明确时间段的连续表演或模型支持的多镜头叙事，先锁定人物、服装、空间、声音和前后帧；用户已确认的总时长、镜头节拍及剧情顺序优先，不把30秒素材强行拉长、重复或塞入成片。短片、指定时长、短风险试拍、快速动作、口型、人物接触等只有在用户要求、连续性或画质风险确有需要时可用更短免费时长，说明原因；合格长片段可精剪，必要时仅修复局部。实际生成时长和队列容量同时最大化：每个独立合格任务使用最长有效免费时长，按实际允许空位并行，空位释放后补充下一批，禁止为填时长或队列制造无用素材。无免费权益即停止生成，任何特殊收费额度仍须当前任务明确授权。此节覆盖旧文档中的默认4–8秒生成、无需填充最大时长等冲突表述；成片默认时长及质量标准不变。
 
-## V9.4 类型专项制作与验收
+## 类型专项制作与验收
 先读取 references/genre-director.md 与 templates/genre-profiles.json；在 G0 锁定主类型、辅助类型、视觉风格及各六项专项检查。G6 在通用电影评审之上逐套评估专项，通用及各专项均>=54/60、各项>=8，技术>=95/100，无硬失败，实际媒体证据必需。不达标则修复或PARTIAL/BLOCKED。保留全部无限免费、最大并发和有效时长限制。

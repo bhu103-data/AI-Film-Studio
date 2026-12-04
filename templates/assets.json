@@ -1,0 +1,22 @@
+{
+  "project_id": null,
+  "manifest_version": 1,
+  "assets": [],
+  "asset_entry_template": {
+    "asset_id": null,
+    "kind": "character|costume|prop|product|environment|look|sound|first_frame|last_frame|other",
+    "version": 1,
+    "actual_file": null,
+    "provider_asset_id": null,
+    "sha256": null,
+    "source": null,
+    "rights": null,
+    "reference_ids": [],
+    "continuity_attributes": {},
+    "status": "planned",
+    "approved_by": null,
+    "evidence": [],
+    "derived_from": [],
+    "privacy": "private"
+  }
+}
