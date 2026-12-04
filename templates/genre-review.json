@@ -1,0 +1,8 @@
+{
+  "profile_id": null,
+  "actual_media_reviewed": false,
+  "criteria": {},
+  "hard_failures": [],
+  "status": "pending",
+  "note": "Populate six locked criteria with score:null,evidence:[],fix:null before review."
+}
