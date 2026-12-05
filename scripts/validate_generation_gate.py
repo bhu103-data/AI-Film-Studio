@@ -127,7 +127,7 @@ def validate(record):
             require(isinstance(item,dict) and item.get("status") == "pass"
                     and isinstance(item.get("evidence"),str) and bool(item["evidence"].strip()), "missing or failed evidence: "+name)
         if r.get("engine") == "higgsfield":
-            require(q.get("payment_source") == "unlim" and type(q.get("credits")) is int and q["credits"] == 0, "zero-credit receipt required")
+            require(q.get("payment_source") == "unlim" and type(q.get("credits")) is int and q["credits"] == 0 and isinstance(q.get("job_id"),str) and bool(q["job_id"].strip()), "zero-credit job receipt required")
         if phase in ("lock","handoff"):
             require(q.get("user_approved") is True and bool(q.get("approval_record")), "explicit asset approval missing")
             require(q.get("approved_media_id")==q.get("media_id") and q.get("approved_media_sha256")==q.get("media_sha256")
