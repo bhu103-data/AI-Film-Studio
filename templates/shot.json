@@ -64,5 +64,6 @@
     "narration": false
   },
   "actual_media_sha256": null,
-  "generation_gate_record": null
+  "generation_gate_record": null,
+  "actual_media_id": null
 }
