@@ -89,5 +89,12 @@
     "style": null,
     "purpose": null,
     "locked_criteria": {}
+  },
+  "generation_integrity": {
+    "circuit_state": "blocked",
+    "unknown_submission": null,
+    "incident_id": null,
+    "gate_revision": "10.2",
+    "note": "Planning template. Reconcile authoritative private incident ledger before opening runtime circuit; missing evidence never authorizes dispatch."
   }
 }
