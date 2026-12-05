@@ -74,6 +74,9 @@ class LedgerTests(unittest.TestCase):
         probe["phase"]="review";probe["project"]["probe_used"]=True
         q=probe["review"];q["media_sha256"]=q["approved_media_sha256"]=hash_file(file)
         with self.assertRaises(Blocked):self.l.finish_recovery(probe,file,rev,"")
+        q["user_approved"]=False
+        with self.assertRaises(Blocked):self.l.finish_recovery(probe,file,rev,"synthetic clearance")
+        q["user_approved"]=True
         self.assertEqual(self.l.finish_recovery(probe,file,rev,"synthetic clearance"),4)
         self.assertEqual(self.l._state("demo"),("open",4))
         with self.assertRaises(Blocked):self.l.finish_recovery(probe,file,rev,"synthetic clearance")
@@ -83,6 +86,18 @@ class LedgerTests(unittest.TestCase):
         key=self.l.reserve(probe,rev)
         self.l.record_outcome(key,"rejected",{"evidence":"synthetic definitive rejection","request_fingerprint":probe["request_fingerprint"]})
         self.assertEqual(self.l._state("demo"),("blocked",4))
+    def test_handoff_byte_binding(self):
+        key=self.l.reserve(self.rec,1)
+        self.l.record_outcome(key,"submitted",{"evidence":"synthetic receipt","request_fingerprint":self.rec["request_fingerprint"],"media_id":"synthetic"})
+        source=Path(self.tmp.name)/"source.bin";source.write_bytes(b"synthetic media")
+        dest=Path(self.tmp.name)/"recipient.bin";dest.write_bytes(source.read_bytes())
+        review=fixture();review["phase"]="handoff";q=review["review"]
+        q["media_sha256"]=q["approved_media_sha256"]=hash_file(source)
+        q.update(same_source_verified=True,recipient_verified=True,recipient_media_id="synthetic-recipient",
+                 transfer_receipt="synthetic receipt",transferred_source_sha256=q["media_sha256"])
+        self.assertTrue(self.l.verify_handoff_bytes(review,source,dest))
+        dest.write_bytes(b"wrong media")
+        with self.assertRaises(Blocked):self.l.verify_handoff_bytes(review,source,dest)
     def test_actual_bytes(self):
         key=self.l.reserve(self.rec,1)
         self.l.record_outcome(key,"submitted",{"evidence":"synthetic receipt","request_fingerprint":self.rec["request_fingerprint"],"media_id":"synthetic"})
