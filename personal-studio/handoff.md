@@ -12,3 +12,5 @@ Web: feature inventory, brand assets, existing integrations, routes, browser evi
 PATROL: map/camera/seed/time/weather/quality, coordinate system, geometry budgets, regression evidence, existing canonical handoff.
 Pixel: palette, pixel grid, scene/event phase, frame timing, control and fallback evidence.
 Resume prompt: 按交接本继续 [项目名]，读取计划书和进度，核实实际状态，执行下一项并更新交接本。
+
+V10.3 film runtime: record authoritative ledger location/owner, latest verified revision, submitting worker, actual immutable request fingerprint, provider receipt and media digest; if the worker cannot verify the same state, do not dispatch. No replacement store or initial activation may bypass a P0 incident. Record automation control failures and actual recovery prerequisites, not hypothetical success.
