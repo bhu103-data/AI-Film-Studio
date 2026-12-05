@@ -85,6 +85,30 @@ class GateTests(unittest.TestCase):
                 self.assertTrue(validate(rehash(bad)))
         r["use_unlim"]=False
         self.assertTrue(validate(rehash(rec)))
+    def test_recovery_probe(self):
+        rec=fixture()
+        rec["phase"]="preflight"
+        rec["project"].update(circuit_state="recovery_probe",recovery_authorized=True,
+                              changed_condition="isolated dedicated context",
+                              probe_task_id="cast-A",probe_used=False)
+        self.assertEqual(validate(rec),[])
+        rec["project"]["probe_used"]=True
+        self.assertTrue(validate(rec))
+        rec["phase"]="review"
+        self.assertEqual(validate(rec),[])
+        rec["phase"]="lock"
+        self.assertTrue(validate(rec))
+        rec["phase"]="preflight"
+        rec["project"]["probe_used"]=False
+        rec["project"]["probe_task_id"]="wrong-task"
+        self.assertTrue(validate(rec))
+    def test_missing_unknown_status_and_bool_count(self):
+        rec=fixture()
+        del rec["project"]["unknown_submission"]
+        self.assertTrue(validate(rec))
+        rec=fixture()
+        rec["request"]["output_count"]=True
+        self.assertTrue(validate(rehash(rec)))
     def test_malformed(self):
         self.assertTrue(validate(None))
         self.assertTrue(validate({"project":{},"request":{}}))
