@@ -44,6 +44,45 @@ class LedgerTests(unittest.TestCase):
         with self.assertRaises(Blocked): self.l.verify_review(r,file)
         self.l.block("demo")
         with self.assertRaises(Blocked): self.l.open_initial("demo","synthetic second approval")
+    def probe(self):
+        r=fixture();r["phase"]="preflight"
+        r["request"]["asset_version"]="v2"
+        r["project"].update(circuit_state="recovery_probe",recovery_authorized=True,
+            changed_condition="synthetic isolated context",probe_task_id="cast-A",probe_used=False)
+        return rehash(r)
+    def test_reconcile_unknown_keeps_block(self):
+        key=self.l.reserve(self.rec,1);self.l.record_outcome(key,"unknown")
+        with self.assertRaises(Blocked):self.l.authorize_recovery(self.probe(),2,"synthetic approval")
+        receipt={"provider_verified":True,"evidence":"synthetic lookup","request_fingerprint":self.rec["request_fingerprint"],"media_id":"synthetic"}
+        bad=dict(receipt,request_fingerprint="wrong")
+        with self.assertRaises(Blocked):self.l.reconcile(key,"submitted",bad,2)
+        self.assertEqual(self.l.reconcile(key,"submitted",receipt,2),3)
+        self.assertEqual(self.l._state("demo"),("blocked",3))
+        with self.assertRaises(Blocked):self.l.reserve(self.rec,3)
+    def test_recovery_exact_one_probe(self):
+        self.l.block("demo","synthetic P0")
+        probe=self.probe()
+        rev=self.l.authorize_recovery(probe,2,"synthetic explicit approval")
+        self.assertEqual(rev,3)
+        bad=self.probe();bad["request"]["objective"]="wrong prompt"
+        with self.assertRaises(Blocked):self.l.reserve(rehash(bad),rev)
+        key=self.l.reserve(probe,rev)
+        with self.assertRaises(Blocked):self.l.reserve(probe,rev)
+        self.l.record_outcome(key,"submitted",{"evidence":"synthetic receipt","request_fingerprint":probe["request_fingerprint"],"media_id":"synthetic"})
+        with self.assertRaises(Blocked):self.l.reserve(probe,rev)
+        file=Path(self.tmp.name)/"probe.bin";file.write_bytes(b"synthetic")
+        probe["phase"]="review";probe["project"]["probe_used"]=True
+        q=probe["review"];q["media_sha256"]=q["approved_media_sha256"]=hash_file(file)
+        with self.assertRaises(Blocked):self.l.finish_recovery(probe,file,rev,"")
+        self.assertEqual(self.l.finish_recovery(probe,file,rev,"synthetic clearance"),4)
+        self.assertEqual(self.l._state("demo"),("open",4))
+        with self.assertRaises(Blocked):self.l.finish_recovery(probe,file,rev,"synthetic clearance")
+    def test_failed_probe_remains_blocked(self):
+        self.l.block("demo","synthetic P0")
+        probe=self.probe();rev=self.l.authorize_recovery(probe,2,"synthetic approval")
+        key=self.l.reserve(probe,rev)
+        self.l.record_outcome(key,"rejected",{"evidence":"synthetic definitive rejection","request_fingerprint":probe["request_fingerprint"]})
+        self.assertEqual(self.l._state("demo"),("blocked",4))
     def test_actual_bytes(self):
         key=self.l.reserve(self.rec,1)
         self.l.record_outcome(key,"submitted",{"evidence":"synthetic receipt","request_fingerprint":self.rec["request_fingerprint"],"media_id":"synthetic"})
