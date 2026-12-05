@@ -25,10 +25,10 @@ def validate(record):
     require(bool(r.get("task_id")) and bool(r.get("asset_version")), "task and asset version required")
     require(record.get("request_fingerprint") == fingerprint(r), "request fingerprint mismatch")
     require(r.get("operation") in ("image", "video"), "invalid operation")
-    require(r.get("output_count") == 1, "one output only")
+    require(type(r.get("output_count")) is int and r["output_count"] == 1, "one output only")
     ids = r.get("subject_ids")
     require(isinstance(ids, list) and all(isinstance(x,str) and x for x in ids)
-            and len(ids) == len(set(ids)) and r.get("subject_count") == len(ids), "subject count/IDs mismatch")
+            and len(ids) == len(set(ids)) and type(r.get("subject_count")) is int and r["subject_count"] == len(ids), "subject count/IDs mismatch")
     for field in ("layout", "framing", "aspect_ratio", "objective"):
         require(isinstance(r.get(field),str) and bool(r[field].strip()), "missing "+field)
     for field in ("locked_attributes", "allowed_changes", "allowed_text", "forbidden_elements"):
@@ -39,13 +39,16 @@ def validate(record):
         require(r.get("framing") == "full_body" and r.get("allowed_text") == [], "full-body casting/no text required")
     require(p.get("ordinary_credit_cap") == 0 and p.get("allow_paid_fallback") is False, "zero-credit default violated")
     require(p.get("circuit_state") in ("open", "blocked", "recovery_probe"), "missing circuit state")
-    require(not p.get("unknown_submission"), "unknown previous submission")
+    require(p.get("unknown_submission") is False, "unknown previous submission or missing status")
     if p.get("circuit_state") == "blocked":
         require(False, "generation circuit blocked")
     if p.get("circuit_state") == "recovery_probe":
         require(p.get("recovery_authorized") is True and bool(p.get("changed_condition"))
-                and p.get("probe_used") is False and r.get("operation") == "image"
-                and phase in ("preflight","review"), "recovery requires one authorized isolated image probe")
+                and r.get("operation") == "image" and bool(p.get("probe_task_id"))
+                and p.get("probe_task_id") == r.get("task_id")
+                and ((phase == "preflight" and p.get("probe_used") is False)
+                     or (phase == "review" and p.get("probe_used") is True)),
+                "recovery requires one authorized isolated image probe")
     retries = p.get("retry_count")
     require(type(retries) is int and 0 <= retries <= 2, "retry cap exceeded or missing")
     require(r.get("engine") in ("higgsfield", "chatgpt_native"), "unsupported engine")
