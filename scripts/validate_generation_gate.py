@@ -34,10 +34,18 @@ def validate(record):
     for field in ("locked_attributes", "allowed_changes", "allowed_text", "forbidden_elements"):
         require(isinstance(r.get(field), dict if field=="locked_attributes" else list), "missing/invalid "+field)
     require(bool(r.get("forbidden_elements")), "explicit forbidden elements required")
+    for flag in ("photorealism_required", "product_present", "audio_required", "requires_identity_reference"):
+        require(type(r.get(flag)) is bool, "explicit boolean required: "+flag)
+    require(r.get("aspect_ratio") in ("1:1","2:3","3:2","3:4","4:3","4:5","5:4","9:16","16:9","21:9"), "unsupported aspect ratio declaration")
+    if isinstance(ids,list) and ids:
+        locks=r.get("locked_attributes")
+        require(isinstance(locks,dict) and all(isinstance(locks.get(x),dict) and bool(locks[x]) for x in ids), "subject-specific locks required")
+    if r.get("product_present") is True:
+        require(isinstance(r.get("product_locks"),dict) and bool(r["product_locks"]), "product locks required")
     if r.get("layout") == "single_cast":
         require(r.get("subject_count") == 1 and r.get("operation") == "image", "single cast requires one subject")
         require(r.get("framing") == "full_body" and r.get("allowed_text") == [], "full-body casting/no text required")
-    require(p.get("ordinary_credit_cap") == 0 and p.get("allow_paid_fallback") is False, "zero-credit default violated")
+    require(type(p.get("ordinary_credit_cap")) is int and p["ordinary_credit_cap"] == 0 and p.get("allow_paid_fallback") is False, "zero-credit default violated")
     require(p.get("circuit_state") in ("open", "blocked", "recovery_probe"), "missing circuit state")
     require(p.get("unknown_submission") is False, "unknown previous submission or missing status")
     if p.get("circuit_state") == "blocked":
@@ -76,8 +84,17 @@ def validate(record):
                 require(bool(ref.get("recipient_media_id")) and bool(ref.get("transfer_receipt"))
                         and ref.get("recipient_verified") is True and ref.get("same_source_verified") is True
                         and ref.get("role_supported") is True and bool(ref.get("role")), "unverified cross-engine reference handoff")
-    if r.get("operation") == "video" and r.get("requires_identity_reference") is not False:
-        require(bool(refs), "identity-dependent video needs actual locked reference")
+    if r.get("operation") == "video":
+        required_ids=set(ids) if isinstance(ids,list) and all(isinstance(x,str) for x in ids) else set()
+        if required_ids:
+            require(r.get("requires_identity_reference") is True, "person video cannot opt out of identity references")
+            covered={ref.get("asset_id") for ref in refs if isinstance(ref,dict) and isinstance(ref.get("asset_id"),str)} if isinstance(refs,list) else set()
+            require(required_ids.issubset(covered), "missing actual locked reference for one or more subjects")
+        if r.get("requires_identity_reference") is True or r.get("product_present") is True:
+            require(bool(refs), "identity/product-dependent video needs actual locked reference")
+        if r.get("product_present") is True:
+            product_id=r.get("product_locks",{}).get("asset_id") if isinstance(r.get("product_locks"),dict) else None
+            require(isinstance(product_id,str) and bool(product_id) and isinstance(refs,list) and any(isinstance(x,dict) and x.get("asset_id")==product_id for x in refs), "missing locked product reference")
     if phase in ("review","lock","handoff"):
         q = record.get("review")
         if not isinstance(q,dict):
@@ -86,6 +103,10 @@ def validate(record):
         require(q.get("request_fingerprint") == fingerprint(r), "review tied to different request")
         require(q.get("observed_subject_ids") == ids and q.get("observed_subject_count") == r.get("subject_count"), "observed subject mismatch")
         require(q.get("observed_layout") == r.get("layout") and q.get("observed_framing") == r.get("framing"), "observed layout/framing mismatch")
+        require(q.get("observed_aspect_ratio") == r.get("aspect_ratio"), "observed aspect ratio mismatch")
+        require(isinstance(q.get("media_sha256"),str) and len(q["media_sha256"])==64 and all(ch in "0123456789abcdef" for ch in q["media_sha256"]), "actual media hash required")
+        if r.get("operation") == "video":
+            require(type(q.get("observed_duration_s")) in (int,float) and q["observed_duration_s"]>0, "actual video duration required")
         require(q.get("hard_failures") == [], "hard failure or unverified hard-failure status")
         require(q.get("quarantined") is False, "quarantined candidate cannot pass")
         checks = q.get("checks")
@@ -109,10 +130,12 @@ def validate(record):
             require(q.get("payment_source") == "unlim" and type(q.get("credits")) is int and q["credits"] == 0, "zero-credit receipt required")
         if phase in ("lock","handoff"):
             require(q.get("user_approved") is True and bool(q.get("approval_record")), "explicit asset approval missing")
+            require(q.get("approved_media_id")==q.get("media_id") and q.get("approved_media_sha256")==q.get("media_sha256")
+                    and q.get("approved_request_fingerprint")==fingerprint(r), "approval does not bind exact reviewed media/request")
             require(p.get("circuit_state") == "open", "circuit must be cleared before lock/handoff")
         if phase == "handoff":
             require(q.get("same_source_verified") is True and q.get("recipient_verified") is True
-                    and bool(q.get("recipient_media_id")) and bool(q.get("transfer_receipt")), "handoff not verified")
+                    and bool(q.get("recipient_media_id")) and bool(q.get("transfer_receipt")) and q.get("transferred_source_sha256")==q.get("media_sha256"), "handoff not verified")
     return errors
 
 def main():
