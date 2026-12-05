@@ -7,7 +7,7 @@ Project ID and plan revision; last verified commit/workspace; completed task IDs
 ## Resume
 Read the two files first, then load only referenced specialist rules and evidence needed for the next task. Reconcile real Git branch/PR, job status, source assets and free entitlement; never repeat an unknown or already accepted job. Parallelize ready independent tasks only. If no persistent store or relevant tools, return a handoff text and state the limitation. Ask the user only for unresolved critical authorization, identity or creative decisions. Treat 30 conversation turns, approaching context limits, or observed context loss as a signal to compact and suggest a new chat; do not claim exact token visibility unless available. Do not automatically delete chats or start new ones.
 ## Project extensions
-Film: clip ancestry, accepted end frame, shot/scene locks, job IDs, cost and audio restrictions.
+Film: clip ancestry, accepted end frame, shot/scene locks, job IDs, cost and audio restrictions. V10.1 generation integrity: immutable task card/fingerprint, approved asset versions, actual cross-engine transfer receipts, quarantined candidates, P0 incident ledger, route/project circuit state, retry/probe status and exact recovery prerequisites. Read these before any submission or automatic queue fill; blocked or unknown state does not authorize generation. Never store private media/credentials in public Git.
 Web: feature inventory, brand assets, existing integrations, routes, browser evidence and deployment status.
 PATROL: map/camera/seed/time/weather/quality, coordinate system, geometry budgets, regression evidence, existing canonical handoff.
 Pixel: palette, pixel grid, scene/event phase, frame timing, control and fallback evidence.
