@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Fail-closed metadata/evidence gate. Does not inspect pixels, audio, or provider truth."""
 import hashlib
+import math
 import json
 import sys
 from pathlib import Path
@@ -9,7 +10,7 @@ def fingerprint(card):
     return hashlib.sha256(json.dumps(card, sort_keys=True, ensure_ascii=False,
                                      separators=(",", ":")).encode("utf-8")).hexdigest()
 
-def validate(record):
+def _validate(record):
     errors = []
     def require(ok, message):
         if not ok:
@@ -21,8 +22,8 @@ def validate(record):
         return ["project and request objects required"]
     phase = record.get("phase")
     require(phase in ("preflight", "review", "lock", "handoff"), "invalid phase")
-    require(bool(p.get("project_id")) and p.get("project_id") == r.get("project_id"), "project mismatch")
-    require(bool(r.get("task_id")) and bool(r.get("asset_version")), "task and asset version required")
+    require(isinstance(p.get("project_id"),str) and bool(p["project_id"].strip()) and p.get("project_id") == r.get("project_id"), "project mismatch")
+    require(all(isinstance(r.get(k),str) and bool(r[k].strip()) for k in ("task_id","asset_version")), "task and asset version required")
     require(record.get("request_fingerprint") == fingerprint(r), "request fingerprint mismatch")
     require(r.get("operation") in ("image", "video"), "invalid operation")
     require(type(r.get("output_count")) is int and r["output_count"] == 1, "one output only")
@@ -106,13 +107,17 @@ def validate(record):
         require(q.get("observed_aspect_ratio") == r.get("aspect_ratio"), "observed aspect ratio mismatch")
         require(isinstance(q.get("media_sha256"),str) and len(q["media_sha256"])==64 and all(ch in "0123456789abcdef" for ch in q["media_sha256"]), "actual media hash required")
         if r.get("operation") == "video":
-            require(type(q.get("observed_duration_s")) in (int,float) and q["observed_duration_s"]>0, "actual video duration required")
+            require(type(q.get("observed_duration_s")) in (int,float) and math.isfinite(q["observed_duration_s"]) and q["observed_duration_s"]>0, "actual video duration required")
         require(q.get("hard_failures") == [], "hard failure or unverified hard-failure status")
         require(q.get("quarantined") is False, "quarantined candidate cannot pass")
         checks = q.get("checks")
         required = {"identity","count","layout","framing","locked_attributes","allowed_changes","forbidden_content","text","style"}
         if r.get("framing") == "full_body":
             required |= {"hands","feet"}
+        if ids and r.get("operation") == "video":
+            required |= {"anatomy_motion","face_continuity"}
+        if r.get("operation") == "video" and r.get("product_present") is True:
+            required.add("contact_physics")
         if r.get("photorealism_required") is True:
             required.add("realism")
         if r.get("product_present") is True:
@@ -137,6 +142,13 @@ def validate(record):
             require(q.get("same_source_verified") is True and q.get("recipient_verified") is True
                     and bool(q.get("recipient_media_id")) and bool(q.get("transfer_receipt")) and q.get("transferred_source_sha256")==q.get("media_sha256"), "handoff not verified")
     return errors
+
+def validate(record):
+    """Malformed input is a validation failure, never an implicit pass."""
+    try:
+        return _validate(record)
+    except (TypeError, ValueError, KeyError, AttributeError, OverflowError, RecursionError) as exc:
+        return ["malformed generation record: "+type(exc).__name__]
 
 def main():
     try:
