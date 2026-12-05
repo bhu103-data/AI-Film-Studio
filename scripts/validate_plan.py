@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """Validate planning invariants; not a media quality or payment verifier."""
-import json,sys
+import json,sys,math
 from pathlib import Path
 from validate_generation_gate import validate as validate_generation
 
-def validate(p,shots):
+def _validate(p,shots):
     errors=[]
     def check(ok,msg):
         if not ok: errors.append(msg)
     ids=[s.get('shot_id') for s in shots]
+    check(all(isinstance(x,str) and x.strip() for x in ids),'invalid shot ID')
     check(len(set(ids))==len(ids) and all(ids),'unique shot IDs required')
-    check(isinstance(p.get('approved_credit_cap'),(int,float)) and p['approved_credit_cap']>=0,'nonnegative credit cap required')
-    if all(isinstance(p.get(k),(int,float)) for k in ('spent_credits','reserved_credits','approved_credit_cap')):
+    check(type(p.get('approved_credit_cap')) in (int,float) and math.isfinite(p['approved_credit_cap']) and p['approved_credit_cap']>=0,'nonnegative credit cap required')
+    if all(type(p.get(k)) in (int,float) and math.isfinite(p[k]) for k in ('spent_credits','reserved_credits','approved_credit_cap')):
         check(p['spent_credits']>=0 and p['reserved_credits']>=0 and p['spent_credits']+p['reserved_credits']<=p['approved_credit_cap'],'credit cap exceeded')
     else: errors.append('missing budget fields')
     if p.get('funding_policy')=='verified_unlimited_only':
@@ -52,14 +53,16 @@ def validate(p,shots):
         sid=s.get('shot_id'); a=s.get('start_ms');b=s.get('end_ms')
         check(bool(s.get('core_action')),f'{sid}: missing core action')
         check(bool(s.get('prompt_en')),f'{sid}: missing prompt')
-        if isinstance(a,int) and isinstance(b,int):
-            check(a==end-s.get('transition_overlap_ms',0) and b>a,f'{sid}: timeline gap/overlap')
+        if type(a) is int and type(b) is int:
+            overlap=s.get('transition_overlap_ms',0)
+            check(type(overlap) is int and 0<=overlap<=end and overlap<b-a and a>=0 and a==end-overlap and b>end and b>a,f'{sid}: timeline gap/overlap')
             check(abs((b-a)/1000-(s.get('edit_duration_s') or 0))<.002,f'{sid}: duration mismatch');end=b
         else: errors.append(f'{sid}: missing timecodes')
         for d in s.get('dependencies',[]): check(d in ids[:ids.index(sid)],f'{sid}: missing or forward dependency {d}')
         for ref in s.get('reference_bindings',[]): check(ref.get('asset_id') in assets,f'{sid}: unknown asset {ref.get("asset_id")}')
         if not p.get('permissions',{}).get('music'): check(not s.get('audio_policy',{}).get('music'),f'{sid}: unauthorized music')
         if not p.get('permissions',{}).get('narration'): check(not s.get('audio_policy',{}).get('narration'),f'{sid}: unauthorized narration')
+        if p.get('permissions',{}).get('english_subtitles') is False: check(not s.get('subtitle',{}).get('candidate_text') and not s.get('subtitle',{}).get('verified_against_audio'),f'{sid}: forbidden subtitles')
         if s.get('qc',{}).get('status')=='passed': check(bool(s.get('actual_media_path')) and bool(s['qc'].get('evidence')) and not s['qc'].get('hard_failures'),f'{sid}: unsubstantiated pass')
         if s.get('qc',{}).get('status')=='passed' or p.get('status')=='ready':
             gate=s.get('generation_gate_record')
@@ -72,6 +75,9 @@ def validate(p,shots):
                 check(req.get('operation')=='video' and gate.get('request_fingerprint')==s.get('request_fingerprint'),f'{sid}: gate request mismatch')
                 check(rev.get('job_id')==s.get('job_id') and bool(s.get('job_id')) and rev.get('media_id')==s.get('actual_media_id') and bool(s.get('actual_media_id')) and rev.get('media_sha256')==s.get('actual_media_sha256'),f'{sid}: gate media/job mismatch')
                 check(set(req.get('subject_ids',[]))==set(s.get('character_asset_ids',[])),f'{sid}: gate subjects differ from shot')
+                check(req.get('aspect_ratio')==p.get('format',{}).get('aspect_ratio'),f'{sid}: gate ratio differs from project')
+                check(type(rev.get('observed_duration_s')) in (int,float) and rev['observed_duration_s']>=s.get('edit_duration_s',0),f'{sid}: source shorter than edited shot')
+                if p.get('permissions',{}).get('ambience') is True or s.get('dialogue',{}).get('line_en'): check(req.get('audio_required') is True,f'{sid}: required sound omitted')
                 errors.extend(f'{sid}: {err}' for err in validate_generation(gate))
         if s.get('subtitle',{}).get('verified_against_audio'): check(s.get('dialogue',{}).get('actual_recording_verified') and s.get('actual_media_path') and isinstance(s['subtitle'].get('in_ms'),int) and isinstance(s['subtitle'].get('out_ms'),int) and s['subtitle']['out_ms']>s['subtitle']['in_ms'],f'{sid}: unverified subtitle')
     if p.get('duration_seconds') is not None: check(abs(end/1000-p['duration_seconds'])<.002,'total runtime mismatch')
@@ -92,6 +98,12 @@ def validate(p,shots):
             check(review.get('actual_media_reviewed') is True and not review.get('hard_failures') and len(scores)==6 and all(isinstance(x,(int,float)) and 8<=x<=10 for x in scores) and sum(x for x in scores if isinstance(x,(int,float)))>=54 and all(bool(v.get('evidence')) for v in criteria.values()),'genre highest-quality gate failed')
         check(all(bool(v.get('evidence')) for v in ((qc.get('award_review') or {}).get('criteria') or {}).values()),'universal review evidence missing')
     return errors
+def validate(p,shots):
+    try:
+        return _validate(p,shots)
+    except (TypeError, ValueError, KeyError, AttributeError, IndexError, OverflowError, RecursionError) as exc:
+        return ['malformed plan: '+type(exc).__name__]
+
 if __name__=='__main__':
     p=json.loads(Path(sys.argv[1]).read_text());shots=json.loads(Path(sys.argv[2]).read_text());e=validate(p,shots)
     print('PASS: plan structure only' if not e else '\n'.join(e));sys.exit(bool(e))
