@@ -1,4 +1,6 @@
 # Higgsfield Ultra — unlimited trial only
+
+V10.1 scope clarification: the default is unchanged. Only when the user explicitly authorizes ChatGPT native still images for this project/task and no additional payment is verified, follow the separate native-image exception and integrity gate in `references/generation-integrity.md`. This never permits other engines, paid fallback, trial activation or ordinary credits. Video remains verified Higgsfield unlimited. A P0 generation incident blocks the affected route/project before queue or cost checks.
 ## 强制三天无限免费专用模式（最高优先级费用规则）
 默认所有图片、角色定妆、关键帧、视频、对白、音频、重试、补镜、扩展及编辑等生成请求，只走当前 Higgsfield 三天试用的无限免费权益。不是优先免费，而是仅允许该额度。每次实际请求必须核实实时 balance.free_trial.unlim_available=true、未到期、模型 supports_unlim=true 以及确切配置的免费适用性；必须明确传 use_unlim=true、单次一结果（工具支持时）。不得混用 use_free_gens，不消耗普通积分、有限赠送次数、其他试用积分或其他生成引擎；禁止自动付费、充值、续费、启动试用及回退。无法验证免费、权益失效、请求被拒或余额异常时停止该生成，只能改用同一无限权益下已确认免费的配置；保留已生成素材，可继续无扣费文字规划和免费本地非生成后期。
 唯一例外：用户对当前请求明确指定其他额度或明确授权使用该额度，并明确操作范围与次数/积分上限；普通积分先核实报价及授权上限，信息不足先询问。特殊模型、画质、时长或速度本身不等于授权其他额度。例外仅限指定请求，不修改全局默认或自动延续至其他镜头；完成即恢复无限免费专用模式。不推导充值、订阅、续费、发布或参赛权限。此费用规则具有最高优先级。
