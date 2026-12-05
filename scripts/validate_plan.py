@@ -2,6 +2,7 @@
 """Validate planning invariants; not a media quality or payment verifier."""
 import json,sys
 from pathlib import Path
+from validate_generation_gate import validate as validate_generation
 
 def validate(p,shots):
     errors=[]
@@ -42,6 +43,9 @@ def validate(p,shots):
         check(p.get('allow_shorter_for_user_or_quality') is True,'shorter justified shots must remain possible')
         d=p.get('verified_free_duration_limit_seconds')
         check(d is None or (isinstance(d,int) and not isinstance(d,bool) and d>0),'invalid verified duration limit')
+    integrity=p.get('generation_integrity') or {}
+    if p.get('status')=='ready':
+        check(integrity.get('circuit_state')=='open' and integrity.get('unknown_submission') is False,'generation integrity state not cleared')
     end=0
     assets={a.get('id') for a in p.get('assets',[]) if isinstance(a,dict) and a.get('id')}
     for s in shots:
@@ -57,6 +61,18 @@ def validate(p,shots):
         if not p.get('permissions',{}).get('music'): check(not s.get('audio_policy',{}).get('music'),f'{sid}: unauthorized music')
         if not p.get('permissions',{}).get('narration'): check(not s.get('audio_policy',{}).get('narration'),f'{sid}: unauthorized narration')
         if s.get('qc',{}).get('status')=='passed': check(bool(s.get('actual_media_path')) and bool(s['qc'].get('evidence')) and not s['qc'].get('hard_failures'),f'{sid}: unsubstantiated pass')
+        if s.get('qc',{}).get('status')=='passed' or p.get('status')=='ready':
+            gate=s.get('generation_gate_record')
+            if not isinstance(gate,dict):
+                errors.append(f'{sid}: missing V10.1+ generation gate record')
+            else:
+                req=gate.get('request') or {}; rev=gate.get('review') or {}
+                check(gate.get('phase') in ('lock','handoff'),f'{sid}: generation gate not locked')
+                check(req.get('project_id')==p.get('project_id') and req.get('task_id')==sid,f'{sid}: gate project/shot mismatch')
+                check(req.get('operation')=='video' and gate.get('request_fingerprint')==s.get('request_fingerprint'),f'{sid}: gate request mismatch')
+                check(rev.get('media_id')==s.get('job_id') and bool(s.get('job_id')) and rev.get('media_sha256')==s.get('actual_media_sha256'),f'{sid}: gate media mismatch')
+                check(set(req.get('subject_ids',[]))==set(s.get('character_asset_ids',[])),f'{sid}: gate subjects differ from shot')
+                errors.extend(f'{sid}: {err}' for err in validate_generation(gate))
         if s.get('subtitle',{}).get('verified_against_audio'): check(s.get('dialogue',{}).get('actual_recording_verified') and s.get('actual_media_path') and isinstance(s['subtitle'].get('in_ms'),int) and isinstance(s['subtitle'].get('out_ms'),int) and s['subtitle']['out_ms']>s['subtitle']['in_ms'],f'{sid}: unverified subtitle')
     if p.get('duration_seconds') is not None: check(abs(end/1000-p['duration_seconds'])<.002,'total runtime mismatch')
     if p.get('status')=='ready':
