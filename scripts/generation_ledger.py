@@ -193,6 +193,8 @@ class Ledger:
         if not isinstance(clearance_evidence,str) or not clearance_evidence.strip():
             raise Blocked("explicit recovery clearance required")
         r=record["request"];q=record["review"];project=r["project_id"]
+        if q.get("user_approved") is not True or not q.get("approval_record") or q.get("approved_media_id")!=q.get("media_id") or q.get("approved_media_sha256")!=q.get("media_sha256") or q.get("approved_request_fingerprint")!=fingerprint(r):
+            raise Blocked("exact probe media approval required")
         def op():
             if self._state(project)!=("recovery_probe",expected_revision) or self._pending(project):
                 raise Blocked("probe state stale or unresolved")
@@ -205,6 +207,14 @@ class Ledger:
             self._event(project,"recovery_passed",{"approval":clearance_evidence,"media_id":q["media_id"],"sha256":q["media_sha256"]})
             return expected_revision+1
         return self._tx(op)
+    def verify_handoff_bytes(self,record,source_path,recipient_path):
+        """Check byte-exact handoff for a downloaded recipient file; no remote upload is performed."""
+        if record.get("phase")!="handoff":
+            raise Blocked("handoff phase required")
+        self.verify_review(record,source_path)
+        if hash_file(recipient_path)!=record["review"]["media_sha256"]:
+            raise Blocked("recipient file differs from approved source bytes")
+        return True
     def verify_review(self,record,media_path):
         if record.get("phase") not in ("review","lock","handoff") or validate(record):
             raise Blocked("invalid review")
