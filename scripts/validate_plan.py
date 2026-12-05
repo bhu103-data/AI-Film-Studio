@@ -70,7 +70,7 @@ def validate(p,shots):
                 check(gate.get('phase') in ('lock','handoff'),f'{sid}: generation gate not locked')
                 check(req.get('project_id')==p.get('project_id') and req.get('task_id')==sid,f'{sid}: gate project/shot mismatch')
                 check(req.get('operation')=='video' and gate.get('request_fingerprint')==s.get('request_fingerprint'),f'{sid}: gate request mismatch')
-                check(rev.get('media_id')==s.get('job_id') and bool(s.get('job_id')) and rev.get('media_sha256')==s.get('actual_media_sha256'),f'{sid}: gate media mismatch')
+                check(rev.get('job_id')==s.get('job_id') and bool(s.get('job_id')) and rev.get('media_id')==s.get('actual_media_id') and bool(s.get('actual_media_id')) and rev.get('media_sha256')==s.get('actual_media_sha256'),f'{sid}: gate media/job mismatch')
                 check(set(req.get('subject_ids',[]))==set(s.get('character_asset_ids',[])),f'{sid}: gate subjects differ from shot')
                 errors.extend(f'{sid}: {err}' for err in validate_generation(gate))
         if s.get('subtitle',{}).get('verified_against_audio'): check(s.get('dialogue',{}).get('actual_recording_verified') and s.get('actual_media_path') and isinstance(s['subtitle'].get('in_ms'),int) and isinstance(s['subtitle'].get('out_ms'),int) and s['subtitle']['out_ms']>s['subtitle']['in_ms'],f'{sid}: unverified subtitle')
