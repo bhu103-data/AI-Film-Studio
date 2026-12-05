@@ -62,5 +62,7 @@
   "audio_policy": {
     "music": false,
     "narration": false
-  }
+  },
+  "actual_media_sha256": null,
+  "generation_gate_record": null
 }
